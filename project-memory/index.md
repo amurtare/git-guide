@@ -18,6 +18,7 @@
 - [decisions/lesson-layout.md](decisions/lesson-layout.md) — 레슨 화면은 슬라이드형, 도식 중심, 텍스트는 나레이션·툴팁 (사용자 결정)
 - [decisions/term-notation.md](decisions/term-notation.md) — 용어 표기 "한글 표현 (원고 표기)" 병기 R8 (사용자 지시)
 - [decisions/curriculum-foundations.md](decisions/curriculum-foundations.md) — 로컬·리모트 공용 틀, 0단계는 버전 관리 개념부터 (사용자 지시)
+- [../dev/design/spiral-pass-table-draft.md](../dev/design/spiral-pass-table-draft.md) "작성 지침" — 나선형 회차(배치표·파일럿)를 만들거나 고칠 때 **먼저 읽는다**. 내용·도식·진행 방식에 대한 사용자 피드백 (사용자 지시)
 
 ## 함정
 - [gotchas.md](gotchas.md) — 반복해서 부딪힐 문제와 해법
