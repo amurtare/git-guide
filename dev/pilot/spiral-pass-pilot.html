@@ -145,7 +145,7 @@ noscript p{position:relative;z-index:3;margin:16px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
 
 /* ── 틀 ── */
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 24px;padding:6px 0 0}
+.top{display:block;padding:6px 0 0}
 .lesson-name{margin:4px 0 2px}
 .stage{margin:12px 0 18px;padding:20px 28px 150px}
 
@@ -181,7 +181,7 @@ noscript p{position:relative;z-index:3;margin:16px;font-size:14px}
   .aside{border-left:0;border-top:1px solid var(--ink-line);padding:14px 0 4px}
 }
 
-.top .tagline{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--ink-muted);border:1px dashed var(--ink-line);border-radius:var(--r-pill);padding:2px 10px}
+
 /* Git이 없을 때 / 있을 때 — 글 상자 안의 표시(.mode-at)로만 구분하고, 도식 테두리는 모두 같다 */
 .stage{transition:background-color .5s,border-color .5s}
 .frame.off{background:var(--surface-alt);border:3px dashed var(--ink-muted)}
@@ -300,8 +300,7 @@ noscript p{position:relative;z-index:3;margin:16px;font-size:14px}
 .more-link{font-size:14.5px;font-weight:600;color:var(--p2);text-underline-offset:3px;word-break:keep-all}
 @media (max-width:820px){.tl{--x1:27px}.cell.g>.ev{padding-left:calc(var(--x1) + 13px)!important}.cell.g.r1.dot>.ev::before{left:calc(var(--x1) - 6px)}.st{margin-left:0;padding:0 4px;font-size:10px;letter-spacing:-.03em}.commit .st{margin-left:0}}
 @media (max-height:780px) and (min-width:821px){.aside{gap:8px}.aside .terms{padding-bottom:8px;gap:5px}.terms dt{font-size:18px}.terms dd{font-size:13px;line-height:1.4}.aside li{font-size:13.5px}.flow{padding-bottom:8px}.aside h3{font-size:17px}}
-.top-r{display:flex;align-items:center;gap:10px}
-.home{border:1.5px solid var(--ink-line);background:var(--surface);border-radius:var(--r-pill);padding:3px 14px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.home:hover{border-color:var(--p2);color:var(--p2)}
+.nav .home{margin-right:auto}.where{margin-right:4px}
 .toc{width:100%;max-width:1080px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;align-items:start}
 .toc button{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;padding:9px 8px;word-break:keep-all;border-radius:8px}.toc button:hover{background:var(--surface-alt)}
 .toc b{font-family:var(--f-display);font-weight:600;font-size:19px}
@@ -310,7 +309,7 @@ noscript p{position:relative;z-index:3;margin:16px;font-size:14px}
 .toc h2{margin:0;font-size:inherit;font-weight:400;line-height:1.45}.toc h2 b{font-size:25px;color:var(--p2)}
 .toc ol{list-style:none;margin:4px 0 0;padding:0}.toc li{border-top:1px solid var(--ink-line)}.toc li button{display:grid;grid-template-columns:78px 1fr;align-items:baseline}.toc small{font-size:14px;font-weight:600;color:var(--p1)}
 @media (max-height:780px) and (min-width:821px){.toc{gap:10px 44px}.toc button{padding:5px 8px}.toc b{font-size:17px}.toc h2 b{font-size:21px}}
-@media (max-width:820px){.toc{grid-template-columns:1fr;gap:16px}.top-r{gap:6px}.top .tagline{padding:2px 8px;letter-spacing:0}.home{padding:3px 11px}}
+@media (max-width:820px){.toc{grid-template-columns:1fr;gap:16px}}
 @media (max-height:780px) and (min-width:821px){.stack{gap:2px}.stack .file{padding:1px 12px;line-height:1.2}.stack small.sub{line-height:1.2}.cell{padding:2px 0}}
 .tipword{border:0;background:transparent;padding:0 1px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:underline dotted 1.5px var(--p2);text-underline-offset:4px}
 .tipbox{position:fixed;z-index:20;width:min(300px,calc(100vw - 16px));background:var(--surface);color:var(--ink);border:1.5px solid var(--p2);border-radius:14px;box-shadow:var(--e3);padding:12px 16px;word-break:keep-all}
@@ -372,10 +371,12 @@ noscript p{position:relative;z-index:3;margin:16px;font-size:14px}
 @media (max-height:780px) and (min-width:821px){.pl>h2{font-size:17px;margin-bottom:4px}.rg{padding-top:6px}.rg h3{margin-bottom:5px}.gap-s{height:32px}.cw .win-t{padding:4px 12px 7px}.nw .win-f{padding:5px 14px 7px}.nw .win-t{padding:5px 12px}}
 @media (max-width:820px){.pls,.pls.p2,.pls.p3{grid-template-columns:minmax(0,1fr);--st:12px}.pls>.ar{flex-direction:row;gap:8px;min-height:30px;padding:16px 0 6px}.pls>.ar i{transform:rotate(90deg)}.pls>.ar.stop i{transform:none}}
 /* 화면 제목은 맨 위에만 둔다. 위: 상황 번호와 이름(작게), 아래: 이 화면의 제목(크게) */
-.lesson-name .unit{display:block;font-size:16px;line-height:1.4;margin:0;color:var(--ink-soft);white-space:normal}.lesson-name .unit b{font-weight:600;color:var(--p1);margin-right:9px}
-.page-t{display:block}.say p{font-size:17px;margin-top:6px}
-@media (max-height:780px) and (min-width:821px){.lesson-name{font-size:28px}.lesson-name .unit{font-size:14.5px}.stage{margin-top:22px}}
-@media (max-width:820px){.lesson-name .unit{font-size:13.5px}.lesson-name{font-size:21px}.say p{font-size:14.5px}}
+.lesson-name .unit{display:block;font-size:16px;line-height:1.4;margin:0;color:var(--ink-soft);white-space:normal}.lesson-name .unit b{font-weight:600;white-space:nowrap;color:var(--p1);margin-right:9px}
+/* 상황 이름은 크게, 그 화면의 서술은 작게 */
+.lesson-name .unit{font-size:inherit;line-height:1.3;color:inherit;font-family:inherit;font-weight:inherit;letter-spacing:inherit}
+.page-t{display:block;font-family:var(--f-body);font-size:18px;line-height:1.45;font-weight:500;letter-spacing:0;color:var(--ink-soft);margin-top:2px}.lesson-name .unit,.page-t{word-break:keep-all;text-wrap:balance}.say p{font-size:17px;margin-top:6px}
+@media (max-height:780px) and (min-width:821px){.lesson-name{font-size:28px}.lesson-name .unit{line-height:1.2}.page-t{font-size:16px;line-height:1.35;margin-top:0}.stage{margin-top:22px}}
+@media (max-width:820px){.lesson-name{font-size:21px}.page-t{font-size:15px}.say p{font-size:14.5px}}
 .pips{position:absolute;right:18px;top:13px;float:none;margin:0}.sen.new{animation:none}
 .wait>.canvas{visibility:hidden}.arrive>.canvas{animation:fadeUp .5s var(--ease-out) both}
 .who{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 26px;align-items:center;width:100%;max-width:620px;margin:auto}
@@ -396,6 +397,21 @@ noscript p{position:relative;z-index:3;margin:16px;font-size:14px}
 .cw{margin-bottom:-2px}.gap-s{height:52px}.two .cw-b{gap:7px;padding:6px 8px 8px}.two .ico{display:none}.two b,.two .what{display:block;margin:0;font-size:14px}.two small.why{display:block;font-size:11.5px}
 @media (max-height:780px) and (min-width:821px){.cw-b{padding:3px 12px 5px}.cw-b>div{line-height:1.25}.gap-s{height:42px}}
 @media (max-width:1300px) and (min-width:821px){.pls.p3 .cw .ico{display:none}.what{font-size:14px}}
+@media (min-width:821px) and (min-height:781px){.say p{min-height:84px}}
+/* ── 2회차: 파일 둘, 커밋 준비 영역 ── */
+.ghost,.ph{visibility:hidden}.fxs{display:flex;flex-wrap:wrap;gap:3px 18px}.fx{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.fx b{font-weight:600;margin:0}.fx.old{opacity:.5}.fx.old b{font-weight:400}.fx.bad b,.fx.bad .what{color:var(--p1)}.fx .ico{width:15px}.fx .ico svg{width:14px}.fx .st{margin-left:2px}
+.cw.lost .cw-b{opacity:.55;text-decoration:line-through}.cw.lost{border-style:dashed;border-color:var(--ink-muted)}.cw.lost .cdot{background:var(--ink-muted)}
+.sg{position:relative;background:var(--p3-soft);border:1.5px solid var(--p3);border-radius:12px;padding:8px 14px 24px;margin:20px 0 -14px;transition:none}.rg+.sg{margin-top:26px}.sg h3{margin:0 0 5px;font-size:14px;font-weight:600;color:var(--p3-text)}.sg.dim{opacity:1}.sg.dim>*:not(.act){opacity:.45}.sg .none{font-size:14px;color:var(--ink-muted)}
+.sg .fx{background:var(--surface);border:1.5px solid var(--ink-line);border-radius:8px;padding:3px 11px}.sg .fx.bad{border-color:var(--p1)}.sg .fxs{gap:6px 10px;min-height:32px;align-items:center}
+.sg+.nwrap .nw{box-shadow:var(--e3)}.p-two .nw .win-f{padding:6px 14px}.p-two .nw .win-f:last-child{padding-bottom:10px}.p-two .nw .sub{display:inline;margin-left:10px}.p-two .nw .st{margin-left:10px}.p-two .win-f.bad span,.p-two .win-f.bad small.sub{color:var(--p1)!important}
+.addr{font-size:13.5px;color:var(--ink);background:var(--surface);border:1px dashed var(--p2);border-radius:8px;padding:3px 11px;margin:0 0 8px;width:max-content;max-width:100%}.addr.dim{opacity:.45}
+.side{margin:8px 0 0 28%;border-left:3px solid var(--p1);padding-left:10px}.side small:first-child{display:block;font-size:12.5px;font-weight:600;color:var(--p1);margin-bottom:3px}.side .cw{border-style:dashed}
+.svc{display:flex;flex-direction:column;gap:12px}.svc-i{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;border:1.5px solid var(--p4);border-radius:14px;background:var(--surface);padding:12px 16px}.svc-i .tile{grid-row:1/3;background:var(--p4);width:34px;height:34px}.svc-i b{font-size:18px;font-weight:600;line-height:1.3}.svc-i small{font-size:13.5px;color:var(--ink-soft)}.svc-i.dim{opacity:.45}
+@media (max-height:780px) and (min-width:821px){.sg{padding:4px 12px 20px;margin-top:14px}.rg+.sg{margin-top:22px}.sg h3{margin-bottom:2px}.p-two .nw .win-f{padding:3px 14px}.addr{margin-bottom:5px;padding:1px 10px}}
+@media (max-width:820px){.side{margin-left:8%}}
+.win-f .st,.fx .st{display:inline!important;font-size:12px!important;color:var(--p1)!important}.win-f .st.ok,.fx .st.ok{color:var(--p2)!important}@media (min-width:821px){.pls>.ar span{max-width:52px}}
+.memo{display:flex;gap:10px;align-items:baseline;margin-top:12px;padding:8px 14px;border:1.5px solid var(--p2);border-radius:10px;background:var(--surface);font-size:15.5px}.memo small,.lab dt{font-size:13px;color:var(--ink-soft);white-space:nowrap}.memo.ph{visibility:hidden}
+.pl .cw.lab{height:104px}.lab dl{margin:0;height:100%;padding:8px 14px;display:grid;align-content:space-evenly}.lab dl>div{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:baseline}.lab dd{margin:0;font-size:15px}.lab .what{margin-left:8px}
 </style>
 </head>
 <body>
@@ -441,33 +457,27 @@ const T={git:["Git","","정해 준 폴더의 예전 버전을 남겨 두고, 그
   origin:["origin","","리모트 저장소 주소에 보통 붙이는 이름"],
   fetch:["가져오기","Fetch","리모트 저장소의 새 커밋을 받기만 하고 내 것과 합치지 않는 일"]};
 
-/* 도식 데이터: 세로가 시간(위 → 아래), 가로가 장소.
-   cols: [장소, 칸 이름] / rows: [때, [칸마다 하나], [칸 사이 화살표]] */
-const f=(text,o)=>({k:"file",text,...o}), c=(text,o)=>({k:"commit",text,...o}), same=o=>({k:"same",...o}), x=(text,o)=>({k:"note",text,...o}), p=pin=>({pin});
-const to=(text,o)=>({text,...o}), from=(text,o)=>({text,left:true,...o});
-const FILE=["내 컴퓨터","파일"], REPO=["내 컴퓨터","저장소"], LOCAL=["내 컴퓨터","로컬 저장소"], NET=["인터넷","리모트 저장소"], PEER=["동료 컴퓨터","로컬 저장소"];
-const DIR=[["소풍 폴더","파일"],["소풍 폴더","저장소"]];
-const PLACE={"내 컴퓨터":"me","소풍 폴더":"me","인터넷":"all","공유 폴더":"all","동료 컴퓨터":"peer"};
-const MON="장소 정함", TUE="시간 정함", WED="준비물 적음", SAT="연락처 적음";
-const STAGE=["내 컴퓨터","커밋 준비 영역"], SHOW=["내 컴퓨터","커밋할 수 있다고 뜨는 파일"];
-const PLAN="소풍 계획", FEE="회비 정리";
-/* P·M: 파일 카드(소풍 계획·회비 정리), k: 커밋 하나를 고친 파일 카드로 그린다 (왼쪽 파일 칸과 짝을 맞춤, 2회차) */
-const P_=(sub,o)=>f(PLAN,{sub,...o}), M_=(sub,o)=>f(FEE,{sub,...o}), k=(files,o)=>({k:"commit",files:[].concat(files),...o}), two=()=>all(P_(),M_()),
-  /* 저장소에 그대로 남아 있는 파일(흐린 카드). st: 새 커밋이 없는 때의 저장소 모습 */
-  OP=sub=>P_(sub,{old:1}), OM=sub=>M_(sub,{old:1}), st=(...files)=>({k:"same",files}), BEFORE="수정 전";
-const all=(...items)=>({k:"stack",items});
-const both=(t,text,o1,o2)=>[t,[c(text,o1),c(text,o2)],[to("올리기")]];
-
 /* ── 1회차 도식: 앞의 창은 지금 폴더, 뒤에 쌓인 창은 커밋 ──
+   cont: 앞 화면에서 그림이 이어진다. 그림은 그대로 두고 제목과 문장만 새로 쓴 다음, 바뀐 부분만 움직인다
    K: 커밋 이름 = [날, 커밋 사유, 파일 내용, 남긴 사람]. 화면에는 파일을 크게, 사유는 작게 덧붙인다
    views: 차례마다의 모습. p = 장소들, arr = 장소 사이 화살표 [사이 번호, 글, 옵션].
-   장소: now = 지금 폴더(day, l = [파일, 내용]), past = 커밋 이름들(오래된 것부터), repo = 저장소 이름, act = 커밋·되돌아가기 표시, hot = 새로 바뀌지 않았어도 또렷하게 할 것 */
+   장소: now = 지금 폴더(day, l = [파일, 내용]), past = 커밋 이름들(오래된 것부터), repo = 저장소 이름, act = 커밋·되돌아가기 표시, hot = 새로 바뀌지 않았어도 또렷하게 할 것,
+   memo = 커밋하기 전에 적는 한 줄, lab = 커밋에 함께 남는 것마다 이름표를 붙인다(커밋을 처음 소개하는 화면만) */
 const K={mon:["월요일","장소 정함","장소"],tue:["화요일","시간 정함","장소, 시간"],wed:["수요일","준비물 적음","장소, 시간, 준비물"],sat:["토요일","연락처 적음","+ 연락처"],
   old:["","지난 커밋 3개",""],snack:["월요일","간식 적음","+ 간식"],bus:["월요일","교통 적음","+ 교통","동료"],mrg:["월요일","둘을 합침","+ 간식, 교통"]};
 const N=(day,c,o)=>({day,l:[["소풍 계획",c]],...o});
 const at=(id,own,t,o)=>({id,own,t,...o}), Me=o=>at("me","내 컴퓨터","소풍 폴더",o), Net=o=>at("net","인터넷","리모트 저장소",{net:1,...o}), Peer=o=>at("peer","동료 컴퓨터","소풍 폴더",o);
 const W3=["mon","tue","wed"], ALL="장소, 시간, 준비물", BAD="장소, ~시간~, ~준비물~", OS=["old","sat"], MIX=["old","sat",["snack","bus"]];
 const LR="로컬 저장소", RR="리모트 저장소";
+/* 2회차 도우미: pl·fe = 파일(소풍 계획·회비 정리), cm = 커밋, D = 두 파일이 있는 지금 폴더, Mr·Lo = 저장소가 있는 내 컴퓨터, See = Git이 알려 주는 파일 */
+const PLAN="소풍 계획", FEE="회비 정리", MEMO="비밀번호 메모", LIST="무시할 파일 목록";
+const pl=(c,old)=>[PLAN,c,old?{old:1}:undefined], fe=(c,old)=>[FEE,c,old?{old:1}:undefined], cm=(id,files,why,o)=>({id,files,why,...o});
+const D=(day,a,b)=>({day,l:[pl(a),fe(b)]}), Mr=(past,o)=>Me({repo:"저장소",past,...o}), Lo=(past,addr,hot)=>Me({repo:LR,past,now:past.length>1?D("목요일","다 고침",""):D("월요일","",""),addr,hot});
+const See=(l,o)=>at("see","Git이 알려 주는 것","커밋할 수 있는 파일",{now:{day:"",l},...o});
+const OR="origin = 리모트 저장소의 주소", OC="origin에서 마지막으로 받아 온 상태";
+const BASE=cm("base",[pl(""),fe("")],"처음 적음 · 월요일, 나"), C1=cm("c1",[pl("다 고침"),fe("수정 전",1)],"시간 바꿈 · 목요일, 나"), C2=cm("c2",[pl("다 고침",1),fe("다 함")],"회비 정리함 · 일요일, 나"),
+  M1=cm("m1",[pl("+ 돗자리"),fe("수정 전",1)],"돗자리 사기로 함 · 목요일, 나"), MM=cm("mm",[pl("+ 돗자리"),fe("+ 돗자리값")],"돗자리 사기로 함 · 목요일, 나"),
+  F1=cm("f1",[pl("",1),fe("다 함")],"회비 정리함 · 나"), T1=cm("t1",[pl("+ 도착 시간"),fe("수정 전",1)],"도착 시간 적음 · 동료",{peer:1}), MG=cm("mg",[pl("+ 도착 시간"),fe("다 함")],"둘을 합침 · 나");
 const PASSES=[{no:1,intro:"파일을 쓰면서 겪는 불편을 Git이 어떻게 풀어 주는지 봐요",scenes:[
  {name:"혼자 기록하기",without:"고칠 때마다 v1.0, v1.1 파일이 늘어난다",withgit:"파일은 하나, 예전 모습은 저장소에 있다",beats:[
   {mode:"off",tag:need,title:"v1.1에서 뭘 바꿨더라?",
@@ -478,16 +488,16 @@ const PASSES=[{no:1,intro:"파일을 쓰면서 겪는 불편을 Git이 어떻게
    steps:["소풍 폴더에 소풍 계획이 있어요.","이 폴더를 정해 주면, 그 안에 .git이라는 폴더가 생겨요.","예전 버전은 모두 여기에 모여요. 이곳을 [[저장소 (Repository)]]라고 해요."],
    terms:["repo"],sum:[".git 폴더가 저장소예요","내 파일은 원래 있던 자리에 그대로 있어요","평소에는 숨겨져 있어서, 폴더를 열어도 바로 보이지 않아요"]},
   {mode:"git",tag:word,title:"커밋: 지금 이 순간을 남기는 일",
-   steps:["소풍 계획에 장소를 적었어요. 저장소는 아직 비어 있어요.","남기고 싶은 순간에 내가 남기면, 폴더의 지금 모습이 저장소에 들어가요.","이렇게 남기는 일을 [[커밋 (Commit)]]이라고 해요."],
-   terms:["commit"],sum:["커밋은 저절로 되지 않아요. 내가 남길 때 남아요","왜 고쳤는지 적은 한 줄과, 언제 누가 남겼는지도 함께 남아요"],
-   views:[{p:[Me({repo:"저장소 (.git 폴더)",past:[],now:N("월요일","장소")})]},{p:[Me({repo:"저장소 (.git 폴더)",past:["mon"],now:N("월요일","장소"),act:["↑","남기기"]})]},{p:[Me({repo:"저장소 (.git 폴더)",past:["mon"],now:N("월요일","장소"),act:["↑","커밋"],hot:["mon"]})]}]},
-  {mode:"git",tag:git,title:"고치고 커밋하면 차례로 쌓여요",
+   steps:["소풍 계획에 장소를 적었어요. 저장소는 아직 비어 있어요.","지금 모습을 남기기로 했어요. 왜 고쳤는지도 한 줄 적어요.","폴더의 지금 모습이 그 한 줄, 시간과 함께 저장소에 들어가요. 이렇게 남기는 일을 [[커밋 (Commit)]]이라고 해요."],
+   terms:["commit"],sum:["커밋은 저절로 되지 않아요. 내가 남길 때 남아요","함께 남는 것: 파일의 모습, 왜 고쳤는지 적은 한 줄, 언제 누가 남겼는지"],
+   views:[{p:[Me({repo:"저장소 (.git 폴더)",past:[],now:N("월요일","장소")})]},{p:[Me({repo:"저장소 (.git 폴더)",past:[],now:N("월요일","장소"),memo:"장소 정함"})]},{p:[Me({repo:"저장소 (.git 폴더)",past:["mon"],now:N("월요일","장소"),act:["↑","커밋"],lab:1})]}]},
+  {mode:"git",tag:git,cont:1,title:"고치고 커밋하면 차례로 쌓여요",
    steps:["월요일에 커밋 하나를 남겼어요.","화요일에는 같은 파일에 시간을 더 적었어요.","또 커밋하면, 월요일 커밋은 그대로 두고 그 앞에 새 커밋이 쌓여요."],
    sum:["새 파일을 만들지 않고 같은 파일을 고쳐요","커밋은 남긴 순서대로 쌓여요"],
    views:[{p:[Me({repo:"저장소",past:["mon"],now:N("월요일","장소")})]},{p:[Me({repo:"저장소",past:["mon"],now:N("화요일","장소, 시간")})]},{p:[Me({repo:"저장소",past:["mon","tue"],now:N("화요일","장소, 시간"),act:["↑","커밋"],hot:["mon"]})]}]},
-  {mode:"git",tag:so,title:"파일은 하나면 충분해요",
-   steps:["수요일까지 커밋이 순서대로 남았어요. 고칠 때마다 새 파일을 만들지 않아도 돼요.","무엇을 왜 바꿨는지는 커밋을 보면 알 수 있어요.","이렇게 바뀐 과정을 남기고, 필요할 때 되돌아가는 일을 [[버전 관리 (Version Control)]]라고 해요."],
-   terms:["vc"],sum:["최신은 언제나 지금 파일이에요","무엇이 왜 달라졌는지는 커밋에 남아 있어요"],
+  {mode:"git",tag:so,cont:1,title:"파일은 하나면 충분해요",
+   steps:["수요일까지 커밋이 순서대로 남았어요. 고칠 때마다 새 파일을 만들지 않아도 돼요.","무엇을 왜 바꿨는지는 커밋 기록을 보면 알 수 있어요.","이렇게 바뀐 과정을 남기고, 필요할 때 되돌아가는 일을 [[버전 관리 (Version Control)]]라고 해요."],
+   terms:["vc"],sum:["최신은 언제나 지금 파일이에요","무엇이 왜 달라졌는지는 커밋 기록에 남아 있어요"],
    views:[{p:[Me({repo:"저장소",past:W3,now:N("수요일",ALL)})]},{p:[Me({repo:"저장소",past:W3,now:N("수요일",ALL),hot:W3})]},{p:[Me({repo:"저장소",past:W3,now:N("수요일",ALL),hot:[...W3,"now","repo"]})]}]}]},
  {name:"실수 수습하기",without:"잘못 저장하면 예전 모습이 없다",withgit:"커밋해 둔 때로 되돌아간다",beats:[
   {mode:"off",tag:need,title:"잘못 고친 채로 저장해 버렸어요",
@@ -498,11 +508,11 @@ const PASSES=[{no:1,intro:"파일을 쓰면서 겪는 불편을 Git이 어떻게
    steps:["수요일 낮에 소풍 계획을 커밋해 뒀어요.","밤에 잘못 고친 채로 저장했어요. 바뀐 것은 지금 파일뿐이에요.","커밋은 저장소에 따로 있어서 그대로 남아 있어요."],
    sum:["저장은 지금 파일만 바꿔요","이미 남긴 커밋은 바뀌지 않아요"],
    views:[{p:[Me({repo:"저장소",past:W3,now:N("수요일 낮",ALL)})]},{p:[Me({repo:"저장소",past:W3,now:N("수요일 밤",BAD,{bad:1})})]},{p:[Me({repo:"저장소",past:W3,now:N("수요일 밤",BAD,{bad:1}),hot:W3})]}]},
-  {mode:"git",tag:git,title:"커밋해 둔 때로 되돌아가요",
+  {mode:"git",tag:git,cont:1,title:"커밋해 둔 때로 되돌아가요",
    steps:["지금 파일에는 시간과 준비물이 없어요.","저장소에는 수요일의 커밋이 남아 있어요.","그 커밋으로 되돌아가면, 시간과 준비물이 돌아와요."],
    sum:["커밋에는 그 순간의 파일 내용 전체가 들어 있어요","그래서 그때 모습 그대로 되돌아갈 수 있어요"],
    views:[{p:[Me({repo:"저장소",past:W3,now:N("수요일 밤",BAD,{bad:1})})]},{p:[Me({repo:"저장소",past:W3,now:N("수요일 밤",BAD,{bad:1}),hot:["wed"]})]},{p:[Me({repo:"저장소",past:W3,now:N("잠시 뒤",ALL,{back:1}),act:["↓","되돌아가기"],hot:["wed"]})]}]},
-  {mode:"git",tag:so,title:"커밋해 둔 데까지는 안심이에요",
+  {mode:"git",tag:so,cont:1,title:"커밋해 둔 데까지는 안심이에요",
    steps:["커밋해 둔 때로는 언제든 되돌아갈 수 있어요.","커밋하지 않고 고친 모습은 저장소에 없어요. 그 모습으로는 돌아갈 수 없어요.","그래서 중요한 순간마다 커밋을 남겨 두는 거예요."],
    sum:["커밋한 때로는 되돌아갈 수 있어요","커밋하지 않은 모습은 Git도 몰라요"],
    views:[{p:[Me({repo:"저장소",past:W3,now:N("잠시 뒤",ALL,{back:1})})]},{p:[Me({repo:"저장소",past:W3,now:N("커밋하지 않은 모습",BAD,{bad:1})})]},{p:[Me({repo:"저장소",past:W3,now:N("잠시 뒤",ALL,{back:1}),hot:W3})]}]}]},
@@ -519,15 +529,15 @@ const PASSES=[{no:1,intro:"파일을 쓰면서 겪는 불편을 Git이 어떻게
    steps:["저장소는 내 컴퓨터가 아닌 다른 곳에도 둘 수 있어요.","인터넷처럼 다른 곳에 둔 저장소를 [[리모트 저장소 (Remote Repository)]]라고 해요.","내 폴더와 떨어져 있어서, 폴더를 쓸 수 없게 돼도 영향을 받지 않아요."],
    terms:["remote"],sum:["저장소가 내 컴퓨터와 인터넷, 두 곳에 있어요","처음에는 비어 있어요"],
    views:[{p:[Me({repo:LR,past:W3,now:N("수요일",ALL)}),Net({repo:"저장소",past:[]})]},{p:[Me({repo:LR,past:W3,now:N("수요일",ALL)}),Net({repo:RR,past:[]})]},{p:[Me({repo:LR,past:W3,now:N("수요일",ALL)}),Net({repo:RR,past:[],hot:["repo"]})]}]},
-  {mode:"git",tag:word,title:"올려 보내기: 커밋을 리모트 저장소에 올리는 일",
+  {mode:"git",tag:word,cont:1,title:"올려 보내기: 커밋을 리모트 저장소에 올리는 일",
    steps:["리모트 저장소는 아직 비어 있어요.","로컬 저장소의 커밋을 리모트 저장소에 올려요.","이 일을 Git에서는 [[올려 보내기 (Push)]]라고 해요."],
    terms:["push"],sum:["올려도 로컬 저장소의 커밋은 그대로 있어요","똑같은 커밋이 두 곳에 있게 돼요"],
    views:[{p:[Me({repo:LR,past:W3,now:N("수요일",ALL)}),Net({repo:RR,past:[]})]},{p:[Me({repo:LR,past:W3,now:N("수요일",ALL)}),Net({repo:RR,past:W3})],arr:[[0,"올리기"]]},{p:[Me({repo:LR,past:W3,now:N("수요일",ALL)}),Net({repo:RR,past:W3,hot:W3})],arr:[[0,"올려 보내기"]]}]},
-  {mode:"git",tag:git,title:"쓸 수 없게 된 건 로컬 저장소뿐이에요",
+  {mode:"git",tag:git,cont:1,title:"쓸 수 없게 된 건 로컬 저장소뿐이에요",
    steps:["커밋을 리모트 저장소에도 올려 두었어요.","목요일에 폴더를 쓸 수 없게 됐어요. 로컬 저장소도 함께예요.","리모트 저장소는 다른 곳에 있으니, 커밋이 모두 남아 있어요."],
    sum:["리모트 저장소는 내 폴더와 떨어져 있어요","올려 둔 커밋은 하나도 사라지지 않았어요"],
    views:[{p:[Me({repo:LR,past:W3,now:N("수요일",ALL)}),Net({repo:RR,past:W3})]},{p:[Me({repo:LR,past:W3,now:N("목요일",ALL),gone:1}),Net({repo:RR,past:W3})]},{p:[Me({repo:LR,past:W3,now:N("목요일",ALL),gone:1}),Net({repo:RR,past:W3,hot:[...W3,"repo"]})]}]},
-  {mode:"git",tag:so,title:"새 폴더에 통째로 다시 받으면 돼요",
+  {mode:"git",tag:so,cont:1,title:"새 폴더에 통째로 다시 받으면 돼요",
    steps:["리모트 저장소를 새 폴더에 통째로 받아요.","마지막 파일만이 아니라, 지난 커밋까지 모두 돌아와요.","이렇게 통째로 받는 일을 Git에서는 [[저장소 복제 (Clone)]]라고 해요."],
    terms:["clone"],sum:["리모트 저장소에 올려 둔 커밋까지 돌아와요"],
    views:[{p:[Me({t:"새 폴더",repo:LR,past:[],now:{day:"금요일",l:[]}}),Net({repo:RR,past:W3})],arr:[[0,"받기",{left:1}]]},{p:[Me({t:"새 폴더",repo:LR,past:W3,now:N("금요일",ALL)}),Net({repo:RR,past:W3})],arr:[[0,"받기",{left:1}]]},{p:[Me({t:"새 폴더",repo:LR,past:W3,now:N("금요일",ALL),hot:[...W3,"now"]}),Net({repo:RR,past:W3})],arr:[[0,"복제",{left:1}]]}]}]},
@@ -540,11 +550,11 @@ const PASSES=[{no:1,intro:"파일을 쓰면서 겪는 불편을 Git이 어떻게
    steps:["내가 올려 둔 커밋이 리모트 저장소에 있어요.","동료는 그 저장소를 통째로 복제해요 (Clone).","지난 커밋까지 있으니, 어떻게 바뀌어 왔는지 물어보지 않아도 알 수 있어요."],
    sum:["동료에게도 지난 커밋이 모두 있어요"],
    views:[{p:[Me({repo:LR,past:W3,now:N("수요일",ALL)}),Net({repo:RR,past:W3}),Peer({repo:LR,past:[],now:{day:"금요일",l:[]}})]},{p:[Me({repo:LR,past:W3,now:N("수요일",ALL)}),Net({repo:RR,past:W3}),Peer({repo:LR,past:W3,now:N("금요일",ALL)})],arr:[[1,"복제"]]},{p:[Me({repo:LR,past:W3,now:N("수요일",ALL)}),Net({repo:RR,past:W3}),Peer({repo:LR,past:W3,now:N("금요일",ALL),hot:W3})]}]},
-  {mode:"git",tag:git,title:"새로 남긴 커밋을 올려요",
+  {mode:"git",tag:git,cont:1,title:"새로 남긴 커밋을 올려요",
    steps:["토요일에 연락처를 적고 커밋했어요.","그 커밋을 리모트 저장소에 올려 보내요 (Push).","동료는 아직 받지 않아서, 새 커밋이 없어요."],
    sum:["메일로 보내는 대신, 함께 보는 곳에 올려 둬요"],
    views:[{p:[Me({repo:LR,past:OS,now:N("토요일",ALL+", 연락처")}),Net({repo:RR,past:["old"]}),Peer({repo:LR,past:["old"],now:N("금요일",ALL)})]},{p:[Me({repo:LR,past:OS,now:N("토요일",ALL+", 연락처")}),Net({repo:RR,past:OS}),Peer({repo:LR,past:["old"],now:N("금요일",ALL)})],arr:[[0,"올리기"]]},{p:[Me({repo:LR,past:OS,now:N("토요일",ALL+", 연락처")}),Net({repo:RR,past:OS}),Peer({repo:LR,past:["old"],now:N("금요일",ALL),hot:["old","now"]})]}]},
-  {mode:"git",tag:so,title:"동료가 받으면 다시 똑같아져요",
+  {mode:"git",tag:so,cont:1,title:"동료가 받으면 다시 똑같아져요",
    steps:["동료에게는 토요일 커밋이 없어요. 그것만 받으면 돼요.","받은 커밋은 동료의 저장소에 이어서 쌓여요. 파일도 최신이 돼요.","이렇게 새 커밋을 받아 잇는 일을 Git에서는 [[가져와 합치기 (Pull)]]라고 해요."],
    terms:["pull"],sum:["나와 동료의 저장소가 다시 똑같아져요","동료가 고친 것도 같은 방법으로 받아요"],
    views:[{p:[Me({repo:LR,past:OS,now:N("토요일",ALL+", 연락처")}),Net({repo:RR,past:OS}),Peer({repo:LR,past:["old"],now:N("금요일",ALL)})]},{p:[Me({repo:LR,past:OS,now:N("토요일",ALL+", 연락처")}),Net({repo:RR,past:OS}),Peer({repo:LR,past:OS,now:N("일요일",ALL+", 연락처")})],arr:[[1,"받기"]]},{p:[Me({repo:LR,past:OS,now:N("토요일",ALL+", 연락처")}),Net({repo:RR,past:OS}),Peer({repo:LR,past:OS,now:N("일요일",ALL+", 연락처"),hot:["sat","now"]})],arr:[[1,"가져와 합치기"]]}]}]},
@@ -557,103 +567,127 @@ const PASSES=[{no:1,intro:"파일을 쓰면서 겪는 불편을 Git이 어떻게
    steps:["둘 다 ‘연락처 적음’ 커밋까지 똑같이 가지고 있어요.","동료는 교통을, 나는 간식을 적고 각자 커밋했어요. 동료가 먼저 올렸어요.","커밋에는 바로 앞 커밋이 적혀 있어요. 둘 다 ‘연락처 적음’ 다음이라, Git은 따로 고쳤다는 걸 알아채요."],
    sum:["커밋마다 바로 앞 커밋이 적혀 있어요","그래서 Git은 순서를 견주어 볼 수 있어요"],
    views:[{p:[Me({repo:LR,past:OS,now:N("일요일","연락처까지")}),Net({repo:RR,past:OS}),Peer({repo:LR,past:OS,now:N("일요일","연락처까지")})]},{p:[Me({repo:LR,past:[...OS,"snack"],now:N("월요일","+ 간식")}),Net({repo:RR,past:[...OS,"bus"]}),Peer({repo:LR,past:[...OS,"bus"],now:N("월요일","+ 교통")})],arr:[[1,"올리기",{left:1}]]},{p:[Me({repo:LR,past:[...OS,"snack"],now:N("월요일","+ 간식"),hot:["sat","snack"]}),Net({repo:RR,past:[...OS,"bus"],hot:["sat","bus"]}),Peer({repo:LR,past:[...OS,"bus"],now:N("월요일","+ 교통")})]}]},
-  {mode:"git",tag:git,title:"덮어쓰지 않고 멈춰서 알려 줘요",
+  {mode:"git",tag:git,cont:1,title:"덮어쓰지 않고 멈춰서 알려 줘요",
    steps:["이제 내 커밋을 올리려고 해요.","그런데 리모트 저장소에는 내게 없는 동료의 커밋이 있어요.","Git은 덮어쓰지 않고 멈춰서, 먼저 받으라고 알려 줘요."],
    sum:["내 커밋도, 동료의 커밋도 그대로 있어요"],
    views:[{p:[Me({repo:LR,past:[...OS,"snack"],now:N("월요일","+ 간식")}),Net({repo:RR,past:[...OS,"bus"]}),Peer({repo:LR,past:[...OS,"bus"],now:N("월요일","+ 교통")})],arr:[[0,"올리기"]]},{p:[Me({repo:LR,past:[...OS,"snack"],now:N("월요일","+ 간식")}),Net({repo:RR,past:[...OS,"bus"],hot:["bus"]}),Peer({repo:LR,past:[...OS,"bus"],now:N("월요일","+ 교통")})],arr:[[0,"올리기"]]},{p:[Me({repo:LR,past:[...OS,"snack"],now:N("월요일","+ 간식")}),Net({repo:RR,past:[...OS,"bus"]}),Peer({repo:LR,past:[...OS,"bus"],now:N("월요일","+ 교통")})],arr:[[0,"멈춤",{stop:1}]]}]},
-  {mode:"git",tag:git,title:"받아서 둘을 합쳐요",
+  {mode:"git",tag:git,cont:1,title:"받아서 둘을 합쳐요",
    steps:["동료의 커밋을 가져와 합쳐요 (Pull). 먼저 내 커밋과 나란히 놓여요.","나는 간식을, 동료는 교통을 적었어요. 서로 다른 곳을 고쳤으니 둘 다 남길 수 있어요.","둘을 합친 커밋이 새로 쌓이고, 파일에도 둘 다 들어가요."],
    sum:["두 커밋을 모두 이은 커밋이 생겨요","간식과 교통이 모두 들어 있어요"],
    views:[{p:[Me({repo:LR,past:MIX,now:N("월요일","+ 간식")}),Net({repo:RR,past:[...OS,"bus"]}),Peer({repo:LR,past:[...OS,"bus"],now:N("월요일","+ 교통")})],arr:[[0,"받기",{left:1}]]},{p:[Me({repo:LR,past:MIX,now:N("월요일","+ 간식"),hot:["snack","bus"]}),Net({repo:RR,past:[...OS,"bus"]}),Peer({repo:LR,past:[...OS,"bus"],now:N("월요일","+ 교통")})]},{p:[Me({repo:LR,past:[...MIX,"mrg"],now:N("월요일","+ 간식, 교통")}),Net({repo:RR,past:[...OS,"bus"]}),Peer({repo:LR,past:[...OS,"bus"],now:N("월요일","+ 교통")})]}]},
-  {mode:"git",tag:so,title:"다시 올리면 둘 다 남아요",
+  {mode:"git",tag:so,cont:1,title:"다시 올리면 둘 다 남아요",
    steps:["이제 내게 없는 커밋이 없으니, 올리기가 멈추지 않아요.","동료도 받으면, 간식과 교통이 모두 있어요.","둘이 따로 고쳐도 아무것도 잃지 않아요."],
    sum:["내가 올리고 동료가 받으면, 다시 똑같아져요"],
    views:[{p:[Me({repo:LR,past:[...MIX,"mrg"],now:N("월요일","+ 간식, 교통")}),Net({repo:RR,past:[...MIX,"mrg"]}),Peer({repo:LR,past:[...OS,"bus"],now:N("월요일","+ 교통")})],arr:[[0,"올리기"]]},{p:[Me({repo:LR,past:[...MIX,"mrg"],now:N("월요일","+ 간식, 교통")}),Net({repo:RR,past:[...MIX,"mrg"]}),Peer({repo:LR,past:[...MIX,"mrg"],now:N("화요일","+ 간식, 교통")})],arr:[[1,"받기"]]},{p:[Me({repo:LR,past:[...MIX,"mrg"],now:N("월요일","+ 간식, 교통"),hot:["mrg","now"]}),Net({repo:RR,past:[...MIX,"mrg"],hot:["mrg"]}),Peer({repo:LR,past:[...MIX,"mrg"],now:N("화요일","+ 간식, 교통"),hot:["mrg","now"]})]}]}]}
 ]},
-/* 2회차: 1회차에서 본 일을 더 자세히 본다. 견주지 않으므로 글 상자 안의 표시도 없다(noMode) */
+/* 2회차: 두 파일(소풍 계획, 회비 정리)로 1회차에서 본 일을 더 자세히 본다. 견주지 않으므로 글 상자 안의 표시도 없다(noMode).
+   커밋은 파일 둘을 모두 적는다. 진한 것은 그 커밋에 넣은 파일, 흐린 것(old)은 저장소에 그대로 있는 파일. stage = 커밋 준비 영역, side = 받아만 둔 커밋 */
 {no:2,noMode:true,intro:"1회차에서 본 일을 더 자세히 들여다봐요",
- over:"이번에는 파일 두 개를 다루면서 겪는 일 네 가지를 볼게요. 궁금한 상황을 눌러 바로 가도 돼요.",
- overPins:["저장소의 초록 점 하나가 커밋 하나예요. 점 옆의 진한 카드는 그 커밋에 넣은 파일이고, 흐린 카드는 저장소에 그대로 있는 파일이에요","새로운 말 열두 개를 만나요. 처음 나올 때 뜻을 알려 드려요"],
  endName:"한눈에 보기",endTitle:"이럴 때 Git은 이렇게 해요",end:"다시 보고 싶은 상황은 이름을 누르면 돼요.",scenes:[
  {name:"커밋할 파일 고르기",without:"고친 두 파일 중 하나만 커밋하고 싶다",withgit:"커밋 준비 영역에 올린 것만 커밋한다",beats:[
-  {mode:"git",tag:need,title:"하나만 먼저 커밋하고 싶어요",body:"파일 두 개를 고치고 있어요. 소풍 계획은 다 고쳤고 회비 정리는 아직 하는 중이에요. 소풍 계획만 먼저 커밋하려면 어떻게 해야 할까요?",
-   side:"왜 하나만 커밋하고 싶을까요",pins:["다 고친 파일이라 지금 남겨 두고 싶어요","아직 덜 된 파일이에요. 함께 담으면 커밋 하나에 두 가지 일이 섞여서, 나중에 무엇을 왜 고쳤는지 알기 어려워요"],
-   cols:[FILE,REPO],more:1,rows:[["목요일 오전",[two(),k([P_(),M_()])]],["목요일 오후",[all(P_("다 고침",p(1)),M_("하는 중",p(2))),same()]]]},
-  {mode:"git",tag:word,title:"커밋 준비 영역: 커밋할 파일을 고르는 곳",body:"Git은 고친 파일을 곧바로 커밋하지 않아요. 커밋에 넣을 파일을 먼저 골라 두는 곳이 있어요. 이곳을 [[커밋 준비 영역 (Staging Area)]]이라고 해요.",
-   side:"파일과 저장소 사이에 있어요",pins:["여기에 골라 둔 파일이 다음 커밋에 들어가요. 아직은 비어 있어요"],terms:["staging"],
-   cols:[FILE,STAGE,REPO],more:1,rows:[["목요일 오전",[two(),null,k([P_(),M_()])]],["목요일 오후",[all(P_("다 고침"),M_("하는 중")),x("아직 비어 있어요",p(1)),same()]]]},
-  {mode:"git",tag:word,title:"커밋 준비 영역에 올리기: 넣을 파일을 고르는 일",body:"두 파일 중에서 다 고친 소풍 계획만 준비 영역에 올렸어요. 이 일을 Git에서는 [[커밋 준비 영역에 올리기 (Stage)]]라고 해요.",
-   side:"무엇을 골랐나요",pins:["다 고친 소풍 계획만 올렸어요","회비 정리는 올리지 않았어요"],terms:["stage"],
-   cols:[FILE,STAGE,REPO],more:1,rows:[["목요일 오전",[two(),null,k([P_(),M_()])]],["목요일 오후",[all(P_("다 고침"),M_("하는 중",p(2))),P_("다 고침",p(1)),same()],[to("준비")]]]},
-  {mode:"git",tag:git,title:"올려 둔 것만 커밋돼요",body:"커밋은 파일을 직접 보지 않고 준비 영역에 있는 것만 담아요. 그래서 올리지 않은 회비 정리는 이번 커밋에 들어가지 않아요.",
-   side:"커밋하고 나면",pins:["소풍 계획만 새로 커밋됐어요","회비 정리는 저장소에 수정 전 모습 그대로 있어요"],
-   cols:[FILE,STAGE,REPO],more:1,rows:[["올려 둔 뒤",[all(P_("다 고침"),M_("하는 중")),P_("다 고침"),st(OP(BEFORE),OM(BEFORE))],[to("준비")]],["커밋한 뒤",[all(P_("다 고침"),M_("하는 중")),null,k([P_("다 고침",p(1)),M_(BEFORE,{old:1,pin:2})])],[null,to("커밋")]]]},
-  {mode:"git",tag:word,title:"파일 상태: 어디까지 왔는지 부르는 이름",body:"파일이 어디까지 왔는지에 따라 부르는 이름이 있어요. 고치기만 했으면 [[수정됨 (Modified)]], 준비 영역에 올렸으면 [[커밋 준비됨 (Staged)]], 커밋했으면 [[커밋됨 (Committed)]]이에요.",
-   side:"어디까지 왔을까요",pins:["회비 정리는 고치기만 한 상태예요","소풍 계획은 커밋까지 마친 상태예요"],terms:["modified","staged","committed"],
-   cols:[FILE,STAGE,REPO],more:1,rows:[["고친 뒤",[all(f(PLAN,{st:"수정됨"}),f(FEE,{st:"수정됨"})),null,st(OP(BEFORE),OM(BEFORE))]],["올려 둔 뒤",[all(P_(),f(FEE,{st:"수정됨"})),f(PLAN,{st:"커밋 준비됨"}),same()],[to("준비")]],["커밋한 뒤",[all(P_(),f(FEE,{st:"수정됨",pin:1})),null,k([f(PLAN,{st:"커밋됨",pin:2}),OM(BEFORE)])],[null,to("커밋")]]]},
-  {mode:"git",tag:git,title:"무엇이 커밋될지 미리 볼 수 있어요",body:"며칠 뒤 이것저것 고치다 보니, 무엇을 올려 뒀는지 헷갈려요. Git은 파일과 준비 영역과 마지막 커밋을 서로 견주어, 아직 올리지 않은 변경과 이번에 들어갈 변경을 따로 보여 줘요.",
-   side:"두 가지를 나눠서 봐요",pins:["회비 정리는 아직 올리지 않은 변경이에요. 지금 커밋하면 들어가지 않아요","소풍 계획은 올려 둔 변경이에요. 지금 커밋하면 이것만 들어가요"],
-   cols:[FILE,STAGE,REPO],more:1,rows:[["고치기 전",[two(),null,k([P_(),M_()])]],["며칠 뒤",[all(P_(),M_("+ 민수: 5천 원",p(1))),P_("+ 간식: 과일",p(2)),same()],[to("준비")]]]},
-  {mode:"git",tag:need,title:"비밀번호 메모가 자꾸 떠요",body:"예약 사이트 비밀번호를 적은 메모를 같은 폴더에 뒀어요. Git은 폴더의 파일을 모두 살펴보기 때문에, 커밋할 수 있다고 매번 알려 줘요. 실수로 올릴까 봐 불안해요.",
-   side:"왜 자꾸 뜰까요",pins:["나만 볼 메모예요","Git은 이 파일을 기록하면 안 된다는 걸 몰라요. 실수로 커밋해 올리면 동료도 보게 돼요"],
-   cols:[FILE,SHOW],rows:[["토요일",[all(f("회비 정리"),f("비밀번호 메모",p(1))),all(f("회비 정리"),f("비밀번호 메모",{bad:1}))],[to("살펴봄")]],["일요일",[all(f("소풍 계획"),f("비밀번호 메모")),all(f("소풍 계획"),f("비밀번호 메모",{bad:1,pin:2}))],[to("살펴봄")]]]},
-  {mode:"git",tag:git,title:"건너뛸 파일을 적어 두면 돼요",body:"폴더에 무시할 파일 목록을 만들고 비밀번호 메모를 적었어요. Git은 살펴볼 때 이 목록을 먼저 읽고, 적힌 파일은 건너뛰어요. 이 일을 Git에서는 [[파일 무시하기 (Ignoring Files)]]라고 해요.",
-   side:"목록에 적어 두면",pins:["메모는 폴더에 그대로 있지만 더는 뜨지 않아요","목록은 커밋해서 함께 써요. 동료도 같은 파일을 실수로 올리지 않아요","이미 커밋한 파일은 목록에 적어도 계속 기록돼요. 그래서 처음에 적어 두는 게 좋아요"],terms:["ignore"],
-   cols:[FILE,SHOW],rows:[["일요일",[all(f("소풍 계획"),f("비밀번호 메모")),all(f("소풍 계획"),f("비밀번호 메모",{bad:1}))],[to("살펴봄")]],["목록을 만든 뒤",[all(f("소풍 계획"),f("비밀번호 메모",p(1)),f("무시할 파일 목록: 비밀번호 메모",p(3))),all(f("소풍 계획"),f("무시할 파일 목록",p(2)))],[to("살펴봄")]]]},
-  {mode:"git",tag:so,title:"커밋 하나에 한 가지 일만 담겨요",body:"넣을 것은 골라서 올리고, 커밋하기 전에 확인하고, 넣지 않을 것은 건너뛰게 했어요. 이제 커밋만 봐도 무슨 일을 했는지 알 수 있어요.",
-   side:"처음의 고민이 풀렸어요",pins:["소풍 계획을 고친 일은 이 커밋에","회비를 정리한 일은 다 끝난 뒤 따로 이 커밋에 남았어요"],
-   cols:[FILE,STAGE,REPO],more:1,rows:[["목요일",[all(P_("다 고침"),M_("하는 중")),P_("다 고침"),k([P_("다 고침",p(1)),OM(BEFORE)])],[to("준비"),to("커밋")]],["일요일",[all(P_("다 고침"),M_("다 함")),M_("다 함"),k([OP("다 고침"),M_("다 함",p(2))])],[to("준비"),to("커밋")]]]}]},
+  {mode:"git",title:"하나만 먼저 커밋하고 싶어요",
+   steps:["파일 두 개를 고치고 있어요.","소풍 계획은 다 고쳤고, 회비 정리는 아직 하는 중이에요.","소풍 계획만 먼저 커밋하려면 어떻게 해야 할까요?"],
+   sum:["다 고친 파일은 지금 남겨 두고 싶어요","덜 된 파일까지 담으면, 커밋 하나에 두 가지 일이 섞여요"],
+   views:[{p:[Mr([BASE],{now:D("목요일","","")})]},{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중")})]},{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),hot:["now"]})]}]},
+  {mode:"git",cont:1,title:"커밋 준비 영역: 커밋할 파일을 고르는 곳",
+   steps:["Git은 고친 파일을 곧바로 커밋하지 않아요.","커밋에 넣을 파일을 먼저 골라 두는 곳이 있어요.","이곳을 [[커밋 준비 영역 (Staging Area)]]이라고 해요."],
+   terms:["staging"],sum:["폴더와 저장소 사이에 있어요","여기에 골라 둔 파일이 다음 커밋에 들어가요"],
+   views:[{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중")})]},{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[],sn:"파일을 골라 두는 곳"})]},{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[],hot:["stage"]})]}]},
+  {mode:"git",cont:1,title:"커밋 준비 영역에 올리기: 넣을 파일을 고르는 일",
+   steps:["두 파일 중에서 다 고친 소풍 계획만 준비 영역에 올려요.","회비 정리는 올리지 않고 그대로 둬요.","이 일을 Git에서는 [[커밋 준비 영역에 올리기 (Stage)]]라고 해요."],
+   terms:["stage"],sum:["올려도 내 파일은 원래 자리에 그대로 있어요","올린 파일만 다음 커밋에 들어가요"],
+   views:[{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[pl("다 고침")],act:["↑","올리기"]})]},{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[pl("다 고침")],hot:["now"]})]},{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[pl("다 고침")],act:["↑","올리기"],hot:["stage"]})]}]},
+  {mode:"git",cont:1,title:"올려 둔 것만 커밋돼요",
+   steps:["이제 커밋하면, 준비 영역에 있는 소풍 계획만 들어가요.","회비 정리는 올리지 않아서, 저장소에 수정 전 모습 그대로 있어요.","내 폴더의 회비 정리도 고치던 그대로예요."],
+   sum:["커밋은 준비 영역에 있는 것만 담아요"],
+   views:[{p:[Mr([BASE,C1],{now:D("목요일","다 고침","하는 중"),stage:[],act:["↑","커밋",1]})]},{p:[Mr([BASE,C1],{now:D("목요일","다 고침","하는 중"),stage:[],hot:["c1"]})]},{p:[Mr([BASE,C1],{now:D("목요일","다 고침","하는 중"),stage:[],hot:["now"]})]}]},
+  {mode:"git",title:"파일 상태: 어디까지 왔는지 부르는 이름",
+   steps:["고치기만 한 파일은 [[수정됨 (Modified)]]이라고 해요.","준비 영역에 올린 파일은 [[커밋 준비됨 (Staged)]]이라고 해요.","커밋까지 마친 파일은 [[커밋됨 (Committed)]]이라고 해요."],
+   terms:["modified","staged","committed"],sum:["파일마다 상태가 따로 있어요"],
+   views:[{p:[Mr([BASE],{now:{day:"목요일",l:[[PLAN,"",{st:"수정됨"}],[FEE,"",{st:"수정됨"}]]},stage:[]})]},{p:[Mr([BASE],{now:{day:"목요일",l:[[PLAN,""],[FEE,"",{st:"수정됨"}]]},stage:[[PLAN,"",{st:"커밋 준비됨"}]],act:["↑","올리기"]})]},{p:[Mr([BASE,cm("c1",[[PLAN,"",{st:"커밋됨"}],fe("수정 전",1)],"시간 바꿈 · 목요일, 나")],{now:{day:"목요일",l:[[PLAN,""],[FEE,"",{st:"수정됨"}]]},stage:[],act:["↑","커밋",1]})]}]},
+  {mode:"git",title:"무엇이 커밋될지 미리 볼 수 있어요",
+   steps:["며칠 뒤 이것저것 고치다 보니, 무엇을 올려 뒀는지 헷갈려요.","Git은 아직 올리지 않은 변경을 보여 줘요.","올려 두어 이번 커밋에 들어갈 변경도 따로 보여 줘요."],
+   sum:["올리지 않은 변경은 지금 커밋해도 들어가지 않아요","올려 둔 변경만 이번 커밋에 들어가요"],
+   views:[{p:[Mr([BASE,C1],{now:D("토요일","","+ 민수: 5천 원"),stage:[pl("+ 간식: 과일")]})]},{p:[Mr([BASE,C1],{now:D("토요일","","+ 민수: 5천 원"),stage:[pl("+ 간식: 과일")],hot:["now"]})]},{p:[Mr([BASE,C1],{now:D("토요일","","+ 민수: 5천 원"),stage:[pl("+ 간식: 과일")],hot:["stage"]})]}]},
+  {mode:"git",title:"비밀번호 메모가 자꾸 떠요",
+   steps:["예약 사이트 비밀번호를 적은 메모를 같은 폴더에 뒀어요.","Git은 폴더의 파일을 모두 살펴봐서, 커밋할 수 있다고 매번 알려 줘요.","실수로 커밋해 올리면 동료도 보게 돼요."],
+   sum:["Git은 이 파일을 기록하면 안 된다는 걸 몰라요"],
+   views:[{p:[Me({now:{day:"토요일",l:[pl(""),[MEMO,""]]}}),See([],{ghost:1})]},{p:[Me({now:{day:"토요일",l:[pl(""),[MEMO,""]]}}),See([pl(""),[MEMO,"",{bad:1}]])],arr:[[0,"살펴보기"]]},{p:[Me({now:{day:"토요일",l:[pl(""),[MEMO,""]]}}),See([pl(""),[MEMO,"",{bad:1}]],{hot:["now"]})]}]},
+  {mode:"git",cont:1,title:"건너뛸 파일을 적어 두면 돼요",
+   steps:["폴더에 무시할 파일 목록을 만들고, 비밀번호 메모를 적어 둬요.","Git은 이 목록을 먼저 읽고, 적힌 파일은 건너뛰어요.","이 일을 Git에서는 [[파일 무시하기 (Ignoring Files)]]라고 해요."],
+   terms:["ignore"],sum:["메모는 폴더에 그대로 있지만 더는 뜨지 않아요","목록은 커밋해서 동료와 함께 써요","이미 커밋한 파일은 목록에 적어도 계속 기록돼요"],
+   views:[{p:[Me({now:{day:"토요일",l:[pl(""),[MEMO,""],[LIST,"비밀번호 메모"]]}}),See([pl(""),[MEMO,"",{bad:1}]])]},{p:[Me({now:{day:"토요일",l:[pl(""),[MEMO,""],[LIST,"비밀번호 메모"]]}}),See([pl(""),[LIST,""]])],arr:[[0,"살펴보기"]]},{p:[Me({now:{day:"토요일",l:[pl(""),[MEMO,""],[LIST,"비밀번호 메모"]]}}),See([pl(""),[LIST,""]],{hot:["now"]})]}]},
+  {mode:"git",title:"커밋 하나에 한 가지 일만 담겨요",
+   steps:["소풍 계획을 고친 일은 이 커밋에 담겼어요.","회비를 정리한 일은 다 끝난 뒤 따로 커밋했어요.","이제 커밋만 봐도 무슨 일을 했는지 알 수 있어요."],
+   sum:["넣을 것은 고르고, 커밋하기 전에 확인하고, 넣지 않을 것은 건너뛰어요"],
+   views:[{p:[Mr([BASE,C1],{now:D("목요일","다 고침","하는 중"),stage:[]})]},{p:[Mr([BASE,C1,C2],{now:D("일요일","다 고침","다 함"),stage:[],act:["↑","커밋",1]})]},{p:[Mr([BASE,C1,C2],{now:D("일요일","다 고침","다 함"),stage:[],hot:["c1","c2"]})]}]}]},
  {name:"커밋 실수 바로잡기",without:"잘못 올리거나 빠뜨린 채 커밋했다",withgit:"준비 영역에서 빼거나, 마지막 커밋을 바꾼다",beats:[
-  {mode:"git",tag:need,title:"덜 된 파일까지 준비 영역에 올렸어요",body:"소풍 계획만 올리려다가, 하는 중인 회비 정리까지 준비 영역에 올려 버렸어요. 이대로 커밋하면 둘이 섞여요.",
-   side:"무엇이 걱정될까요",pins:["아직 덜 된 회비 정리가 준비 영역에 있어요. 준비 영역에 있는 것은 모두 커밋에 들어가요"],
-   cols:[FILE,STAGE,REPO],more:1,rows:[["고친 뒤",[all(P_("다 고침"),M_("하는 중")),null,st(OP(BEFORE),OM(BEFORE))]],["올려 둔 뒤",[all(P_("다 고침"),M_("하는 중")),all(P_("다 고침"),M_("하는 중",{bad:1,pin:1})),same()],[to("준비")]]]},
-  {mode:"git",tag:git,title:"준비 영역에서만 빼요",body:"준비 영역은 다음 커밋에 넣을 것을 골라 두는 곳일 뿐이라, 거기서 빼도 내 파일은 바뀌지 않아요. 이 일을 Git에서는 [[준비 취소 (Unstage)]]라고 해요.",
-   side:"바뀐 것과 그대로인 것",pins:["준비 영역에는 소풍 계획만 남았어요","회비 정리에 고친 내용은 그대로 있어요"],terms:["unstage"],
-   cols:[FILE,STAGE,REPO],more:1,rows:[["올려 둔 뒤",[all(P_("다 고침"),M_("하는 중")),all(P_("다 고침"),M_("하는 중",{bad:1})),st(OP(BEFORE),OM(BEFORE))],[to("준비")]],["뺀 뒤",[all(P_("다 고침"),M_("하는 중",p(2))),P_("다 고침",p(1)),same()],[from("빼기")]]]},
-  {mode:"git",tag:need,title:"방금 한 커밋에 빠뜨린 파일이 있어요",body:"돗자리를 사기로 해서 소풍 계획과 회비 정리를 함께 고쳤어요. 그런데 소풍 계획만 올리고 커밋했어요. 커밋을 하나 더 남기면 되지만, 한 가지 일이 둘로 나뉘어요.",
-   side:"하나 더 남기면",pins:["이 커밋에는 고친 소풍 계획만 들어갔어요","빠뜨린 회비 정리만 담은 커밋이 따로 생겨요"],
-   cols:[FILE,STAGE,REPO],more:1,rows:[["고치기 전",[two(),null,k([P_(),M_()])]],["커밋한 뒤",[all(P_("+ 돗자리"),M_("+ 돗자리값",{bad:1})),P_("+ 돗자리"),k([P_("+ 돗자리",p(1)),OM(BEFORE)])],[to("준비"),to("커밋")]],["조금 뒤",[all(P_("+ 돗자리"),M_("+ 돗자리값")),M_("+ 돗자리값"),k([OP("+ 돗자리"),M_("+ 돗자리값",p(2))])],[to("준비"),to("커밋")]]]},
-  {mode:"git",tag:git,title:"마지막 커밋을 새 커밋으로 바꿔요",body:"빠뜨린 회비 정리를 준비 영역에 올린 다음, 방금 한 커밋 대신 새 커밋을 끼워요. 새 커밋이 원래 커밋의 자리에 그대로 이어지니, 커밋은 하나로 남아요. 이 일을 Git에서는 [[완료한 커밋 수정 (Amend)]]이라고 해요.",
-   side:"고쳐 쓰는 게 아니라 바꿔요",pins:["원래 커밋은 이어진 줄에서 빠져요","두 파일을 모두 담은 새 커밋이 그 자리에 들어가요"],terms:["amend"],
-   cols:[FILE,STAGE,REPO],more:1,rows:[["고치기 전",[two(),null,k([P_(),M_()],{g:"L F",mine:1})]],["커밋한 뒤",[all(P_("+ 돗자리"),M_("+ 돗자리값")),null,k([P_("+ 돗자리",p(1)),OM(BEFORE)],{lane:1,lost:1,g:"L Ru",mine:1})]],["조금 뒤",[all(P_("+ 돗자리"),M_("+ 돗자리값")),M_("+ 돗자리값"),k([P_("+ 돗자리"),M_("+ 돗자리값",p(2))])],[to("준비"),to("바꾸기")]]]},
-  {mode:"git",tag:so,title:"어디까지 갔는지에 따라 되돌리는 방법이 달라요",body:"준비 영역에 있으면 빼고, 방금 커밋했으면 바꾸면 돼요. 단, 커밋을 바꾸는 건 아직 올려 보내지 않았을 때만 해요. 올려 보낸 커밋은 동료가 이미 받았을 수 있으니까요.",
-   side:"실수를 알아챈 때가",pins:["준비 영역에 올린 뒤라면 준비 취소 (Unstage)","방금 커밋한 뒤라면 완료한 커밋 수정 (Amend)","이미 올려 보낸 뒤라면 바꾸지 않아요"],
-   cols:[STAGE,LOCAL,NET],more:1,rows:[["준비 영역에 올린 뒤",[M_("다 함",p(1)),st(OP(),OM(BEFORE)),st(OP(),OM(BEFORE))]],["커밋한 뒤",[null,k([OP(),M_("다 함",p(2))]),same()],[to("커밋")]],["올려 보낸 뒤",[null,same(),k([OP(),M_("다 함",p(3))])],[null,to("올리기")]]]}]},
+  {mode:"git",title:"덜 된 파일까지 준비 영역에 올렸어요",
+   steps:["소풍 계획은 다 고쳤고, 회비 정리는 하는 중이에요.","소풍 계획만 올리려다가, 회비 정리까지 준비 영역에 올려 버렸어요.","이대로 커밋하면 둘이 섞여요."],
+   sum:["준비 영역에 있는 것은 모두 커밋에 들어가요"],
+   views:[{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[]})]},{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[pl("다 고침"),[FEE,"하는 중",{bad:1}]],act:["↑","올리기"]})]},{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[pl("다 고침"),[FEE,"하는 중",{bad:1}]],hot:["stage"]})]}]},
+  {mode:"git",cont:1,title:"준비 영역에서만 빼요",
+   steps:["회비 정리를 준비 영역에서 빼요.","내 폴더에서 고친 내용은 그대로 남아 있어요.","이 일을 Git에서는 [[준비 취소 (Unstage)]]라고 해요."],
+   terms:["unstage"],sum:["준비 영역은 골라 두는 곳이라, 빼도 내 파일은 바뀌지 않아요"],
+   views:[{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[pl("다 고침")],act:["↓","빼기"]})]},{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[pl("다 고침")],hot:["now"]})]},{p:[Mr([BASE],{now:D("목요일","다 고침","하는 중"),stage:[pl("다 고침")],act:["↓","준비 취소"],hot:["stage"]})]}]},
+  {mode:"git",title:"방금 한 커밋에 빠뜨린 파일이 있어요",
+   steps:["돗자리를 사기로 해서, 소풍 계획과 회비 정리를 함께 고쳤어요.","그런데 소풍 계획만 올리고 커밋했어요.","빠뜨린 파일로 커밋을 하나 더 남기면, 한 가지 일이 둘로 나뉘어요."],
+   sum:["소풍 계획을 담은 커밋과 회비 정리를 담은 커밋이 따로 생겨요"],
+   views:[{p:[Mr([BASE],{now:D("목요일","+ 돗자리","+ 돗자리값"),stage:[]})]},{p:[Mr([BASE,M1],{now:D("목요일","+ 돗자리","+ 돗자리값"),stage:[],act:["↑","커밋",1]})]},{p:[Mr([BASE,M1,cm("m2",[pl("+ 돗자리",1),fe("+ 돗자리값")],"빠뜨린 것 추가 · 목요일, 나")],{now:D("목요일","+ 돗자리","+ 돗자리값"),stage:[],act:["↑","커밋",1]})]}]},
+  {mode:"git",title:"마지막 커밋을 새 커밋으로 바꿔요",
+   steps:["빠뜨린 회비 정리를 준비 영역에 올려요.","방금 한 커밋 대신, 두 파일을 모두 담은 새 커밋을 끼워요.","이 일을 Git에서는 [[완료한 커밋 수정 (Amend)]]이라고 해요."],
+   terms:["amend"],sum:["원래 커밋은 줄에서 빠져요","한 가지 일이 커밋 하나로 남아요"],
+   views:[{p:[Mr([BASE,M1],{now:D("목요일","+ 돗자리","+ 돗자리값"),stage:[fe("+ 돗자리값")],act:["↑","올리기"]})]},{p:[Mr([BASE,{...M1,lost:1},MM],{now:D("목요일","+ 돗자리","+ 돗자리값"),stage:[],act:["↑","바꾸기",1],hot:["m1"]})]},{p:[Mr([BASE,{...M1,lost:1},MM],{now:D("목요일","+ 돗자리","+ 돗자리값"),stage:[],act:["↑","커밋 수정",1],hot:["mm"]})]}]},
+  {mode:"git",title:"어디까지 갔는지에 따라 되돌리는 방법이 달라요",
+   steps:["준비 영역에 올린 뒤라면, 준비 취소 (Unstage)로 빼면 돼요.","방금 커밋했다면, 완료한 커밋 수정 (Amend)으로 바꾸면 돼요.","이미 올려 보낸 커밋은 바꾸지 않아요. 동료가 이미 받았을 수 있으니까요."],
+   sum:["커밋을 바꾸는 것은 올려 보내기 전에만 해요"],
+   views:[{p:[Mr([BASE],{repo:LR,now:D("일요일","","다 함"),stage:[fe("다 함")]}),Net({repo:RR,past:[BASE]})]},{p:[Mr([BASE,F1],{repo:LR,now:D("일요일","","다 함"),stage:[]}),Net({repo:RR,past:[BASE]})]},{p:[Mr([BASE,F1],{repo:LR,now:D("일요일","","다 함"),stage:[]}),Net({repo:RR,past:[BASE,F1]})],arr:[[0,"올려 보내기"]]}]}]},
  {name:"리모트 저장소 연결하기",without:"어디로 올릴지 몰라 올릴 수 없다",withgit:"주소를 등록해 두고, 그곳에 올리고 받는다",beats:[
-  {mode:"git",tag:need,title:"어디로 올려야 할까요?",body:"내 컴퓨터에 저장소를 만들고 커밋도 남겼어요. 이제 올려 보내고 싶은데, 내 저장소는 리모트 저장소가 어디에 있는지 몰라요.",
-   side:"무엇이 빠졌을까요",pins:["올릴 커밋은 있어요","올려 보낼 곳이 어디인지 알려 준 적이 없어요"],
-   cols:[LOCAL,NET],rows:[["월요일",[k(P_()),null]],["화요일",[k([OP(),M_("",p(1))]),null]],["수요일",[same(),x("어디인지 몰라요",{bad:1,pin:2})],[to("올리기",{stop:1})]]]},
-  {mode:"git",tag:word,title:"GitHub와 GitLab: 리모트 저장소를 맡아 주는 서비스",body:"리모트 저장소는 [[GitHub]]나 [[GitLab]] 같은 서비스에 둘 수 있어요. Git은 내 컴퓨터에 설치하는 프로그램이고, 이 둘은 저장소를 인터넷에 맡아 주는 곳이에요.",
-   side:"어디에 둘까요",pins:["이런 서비스에 리모트 저장소를 둬요"],terms:["github","gitlab"],
-   cols:[LOCAL,NET],more:1,rows:[["화요일",[k([P_(),M_()]),x("GitHub, GitLab 같은 서비스",p(1))]]]},
-  {mode:"git",tag:git,title:"먼저 리모트 저장소를 만들어요",body:"서비스에 리모트 저장소를 하나 만들어요. 만들면 그 저장소만의 주소가 생겨요.",
-   side:"만들고 나면",pins:["아직 비어 있고, 이곳만의 주소가 있어요"],flow:1,link:["github-start-guide.html","GitHub에 직접 만들어 보고 싶다면"],
-   cols:[LOCAL,NET],more:1,rows:[["화요일",[k([P_(),M_()]),null]],["수요일",[same(),x("새 저장소, 비어 있음",{pin:1})]]]},
-  {mode:"git",tag:git,title:"리모트 저장소의 주소를 등록해요",body:"내 로컬 저장소에 리모트 저장소의 주소를 적어 둬요. 이제 Git은 커밋을 어디로 올릴지 알아요.",
-   side:"연결됐어요",pins:["로컬 저장소에 주소가 적혀 있어요","등록만 했으니 아직 커밋은 올라가지 않았어요"],flow:2,
-   cols:[LOCAL,NET],more:1,rows:[["화요일",[k([P_(),M_()]),null]],["수요일",[same(),x("새 저장소, 비어 있음")]],["조금 뒤",[same({text:"리모트 저장소의 주소",pin:1}),x("아직 비어 있음",p(2))],[to("연결")]]]},
-  {mode:"git",tag:word,title:"origin: 리모트 저장소에 붙이는 이름",body:"주소는 길어서 그대로 부르기 어려워요. 그래서 등록할 때 짧은 이름을 붙이는데, 보통 [[origin]]이라고 해요.",
-   side:"이름을 붙이면",pins:["주소 대신 origin이라고 부르면 돼요"],terms:["origin"],flow:2,
-   cols:[LOCAL,NET],more:1,rows:[["수요일",[k([P_(),M_()]),x("새 저장소, 비어 있음")]],["조금 뒤",[same({text:"origin = 리모트 저장소의 주소",pin:1}),x("그대로")],[to("연결")]]]},
-  {mode:"git",tag:git,title:"이제 올려 보낼 수 있어요",body:"어디로 보낼지 알게 됐으니, 올려 보내면 (Push) 지난 커밋이 모두 올라가요. 만들고, 연결하고, 올려 보냈어요.",
-   side:"연결한 다음에는",pins:["리모트 저장소에도 지난 커밋이 모두 있어요","한 번 등록해 두면 다음부터는 바로 올리고 받을 수 있어요"],flow:3,
-   cols:[LOCAL,NET],more:1,rows:[["수요일",[k([P_(),M_()]),x("새 저장소, 비어 있음")]],["조금 뒤",[same({text:"origin = 리모트 저장소의 주소"}),x("그대로")],[to("연결")]],["올려 보낸 뒤",[same(),k([P_(),M_("",p(1))])],[to("올리기")]],["목요일",[k([P_("+ 돗자리"),OM()]),k([P_("+ 돗자리",p(2)),OM()])],[to("올리기")]]]},
-  {mode:"git",tag:so,title:"복제하면 연결까지 저절로 돼요",body:"보통은 리모트 저장소를 먼저 만들어요. 그 저장소를 복제하면 (Clone), Git이 받아 온 곳을 origin으로 알아서 등록해 줘요. 직접 하든 Git이 해 주든, 만들고 연결한 다음 올리고 받는 순서는 같아요.",
-   side:"같은 순서를 한 번 더",pins:["리모트 저장소를 먼저 만들어요","복제하면 연결은 저절로 돼요","그다음은 바로 올리고 받으면 돼요"],flow:4,
-   cols:[LOCAL,NET],rows:[["만들기",[null,x("새 저장소",p(1))]],["연결하기",[x("origin이 저절로 등록됨",p(2)),x("그대로")],[from("복제")]],["올리고 받기",[k([P_(),M_()]),k([P_(),M_("",p(3))])],[to("올리기")]]]}]},
+  {mode:"git",title:"어디로 올려야 할까요?",
+   steps:["내 컴퓨터에 저장소를 만들고, 커밋도 남겼어요.","이제 이 커밋을 올려 보내고 싶어요.","그런데 내 저장소는 리모트 저장소가 어디에 있는지 몰라요."],
+   sum:["올릴 커밋은 있지만, 올릴 곳을 알려 준 적이 없어요"],
+   views:[{p:[Lo([BASE]),Net({repo:RR,past:[],ghost:1})]},{p:[Lo([BASE]),Net({repo:RR,past:[],ghost:1})],arr:[[0,"올리기"]]},{p:[Lo([BASE]),Net({repo:RR,past:[],none:"어디에 있는지 몰라요"})],arr:[[0,"올리기",{stop:1}]]}]},
+  {mode:"git",cont:1,title:"GitHub와 GitLab: 리모트 저장소를 맡아 주는 서비스",
+   steps:["리모트 저장소를 인터넷에 맡아 주는 서비스가 있어요.","[[GitHub]]는 주로 개인이 쓰거나 여러 사람과 공개로 함께 만들 때 많이 써요.","[[GitLab]]은 보안이 중요한 회사 업무에 많이 써요. 그래서 회사 안의 서버에 직접 설치해 관리하는 경우가 많아요."],
+   sum:["Git은 내 컴퓨터에 설치하는 프로그램이에요","GitHub와 GitLab은 저장소를 맡아 주는 곳이에요"],
+   views:[{p:[Lo([BASE]),Net({svc:[]})]},{p:[Lo([BASE]),Net({svc:["GitHub"]})]},{p:[Lo([BASE]),Net({svc:["GitHub","GitLab"]})]}]},
+  {mode:"git",cont:1,title:"먼저 리모트 저장소를 만들어요",flow:1,link:["github-start-guide.html","GitHub에 직접 만들어 보고 싶다면"],
+   steps:["서비스에 리모트 저장소를 하나 만들어요.","만들면 그 저장소만의 주소가 생겨요.","아직 올린 커밋은 없어서 비어 있어요."],
+   sum:["저장소마다 주소가 하나씩 있어요"],
+   views:[{p:[Lo([BASE]),Net({repo:RR,past:[]})]},{p:[Lo([BASE]),Net({repo:RR,past:[],addr:"이 저장소의 주소"})]},{p:[Lo([BASE]),Net({repo:RR,past:[],addr:"이 저장소의 주소",hot:["repo"]})]}]},
+  {mode:"git",cont:1,title:"리모트 저장소의 주소를 등록해요",flow:2,
+   steps:["리모트 저장소의 주소를 내 로컬 저장소에 적어 둬요.","이제 Git은 커밋을 어디로 올릴지 알아요.","등록만 했으니, 아직 커밋은 올라가지 않았어요."],
+   sum:["로컬 저장소와 리모트 저장소가 연결됐어요"],
+   views:[{p:[Lo([BASE],"리모트 저장소의 주소"),Net({repo:RR,past:[],addr:"이 저장소의 주소"})],arr:[[0,"연결"]]},{p:[Lo([BASE],"리모트 저장소의 주소",["addr"]),Net({repo:RR,past:[],addr:"이 저장소의 주소",hot:["addr"]})],arr:[[0,"연결"]]},{p:[Lo([BASE],"리모트 저장소의 주소"),Net({repo:RR,past:[],addr:"이 저장소의 주소",hot:["repo"]})],arr:[[0,"연결"]]}]},
+  {mode:"git",cont:1,title:"origin: 리모트 저장소에 붙이는 이름",flow:2,
+   steps:["주소는 길어서 그대로 부르기 어려워요.","그래서 등록할 때 짧은 이름을 함께 붙여요.","이 이름은 보통 [[origin]]이라고 해요."],
+   terms:["origin"],sum:["origin이라고 하면 이 리모트 저장소를 뜻해요"],
+   views:[{p:[Lo([BASE],"리모트 저장소의 주소"),Net({repo:RR,past:[],addr:"이 저장소의 주소"})],arr:[[0,"연결"]]},{p:[Lo([BASE],"이름 = 리모트 저장소의 주소"),Net({repo:RR,past:[],addr:"이 저장소의 주소"})],arr:[[0,"연결"]]},{p:[Lo([BASE],"origin = 리모트 저장소의 주소"),Net({repo:RR,past:[],addr:"이 저장소의 주소"})],arr:[[0,"연결"]]}]},
+  {mode:"git",cont:1,title:"이제 올려 보낼 수 있어요",flow:3,
+   steps:["어디로 보낼지 알게 됐으니, 이제 올려 보내면 돼요 (Push).","지난 커밋이 모두 리모트 저장소에 올라가요.","한 번 등록해 두면, 다음 커밋부터는 바로 올리고 받을 수 있어요."],
+   sum:["만들고, 연결하고, 올려 보냈어요"],
+   views:[{p:[Lo([BASE],OR),Net({repo:RR,past:[],addr:"이 저장소의 주소"})],arr:[[0,"올리기"]]},{p:[Lo([BASE],OR),Net({repo:RR,past:[BASE],addr:"이 저장소의 주소"})],arr:[[0,"올리기"]]},{p:[Lo([BASE,C1],OR),Net({repo:RR,past:[BASE,C1],addr:"이 저장소의 주소"})],arr:[[0,"올리기"]]}]},
+  {mode:"git",title:"복제하면 연결까지 저절로 돼요",flow:4,
+   steps:["보통은 리모트 저장소를 먼저 만들어요.","그 저장소를 복제하면 (Clone), Git이 받아 온 곳을 origin으로 알아서 등록해 줘요.","연결할 필요 없이, 바로 올리고 받으면 돼요."],
+   sum:["직접 하든 Git이 해 주든, 순서는 같아요"],
+   views:[{p:[Me({repo:LR,past:[],now:{day:"월요일",l:[]},addr:OR,ghost:1}),Net({repo:RR,past:[],addr:"이 저장소의 주소"})]},{p:[Me({repo:LR,past:[],now:{day:"월요일",l:[]},addr:OR}),Net({repo:RR,past:[],addr:"이 저장소의 주소"})],arr:[[0,"복제",{left:1}]]},{p:[Me({repo:LR,past:[BASE],now:D("월요일","",""),addr:OR}),Net({repo:RR,past:[BASE],addr:"이 저장소의 주소"})],arr:[[0,"올리기"]]}]}]},
  {name:"합치기 전에 살펴보기",without:"동료가 올린 것을 합치기 전에 보고 싶다",withgit:"받기만 하고, 합칠 때는 내가 정한다",beats:[
-  {mode:"git",tag:need,title:"합치기 전에 먼저 보고 싶어요",body:"회비 정리를 한창 고치는데, 동료가 소풍 계획을 고쳐 올렸대요. 무엇이 바뀌었는지 먼저 보고 싶은데, 가져와 합치기 (Pull)를 하면 보기도 전에 내 것에 합쳐져요.",
-   side:"왜 먼저 보고 싶을까요",pins:["나는 회비 정리를 고치는 중이에요","동료가 고친 소풍 계획이 보기도 전에 내 파일에 들어왔어요"],
-   cols:[FILE,LOCAL,NET],more:1,rows:[["금요일",[two(),k([P_(),M_()]),k([P_(),M_()])]],["토요일 오전",[all(P_(),M_("하는 중",p(1))),same(),k([P_("+ 도착 시간"),OM(BEFORE)],{peer:1})]],["토요일 오후",[all(P_("+ 도착 시간",{bad:1,pin:2}),M_("하는 중")),k([P_("+ 도착 시간"),OM(BEFORE)],{peer:1}),same()],[from("합치기"),from("받기")]]]},
-  {mode:"git",tag:git,title:"받기만 하고 섞지 않아요",body:"동료의 커밋을 내 로컬 저장소에 받되, 내 커밋과 다른 자리에 둬요. 자리가 다르니 내 파일도 내 커밋도 그대로예요. 이 일을 Git에서는 [[가져오기 (Fetch)]]라고 해요.",
-   side:"받았지만 그대로예요",pins:["내가 고치던 파일은 바뀌지 않았어요","받은 커밋은 따로 둔 자리에 있어요"],terms:["fetch"],
-   cols:[FILE,LOCAL,NET],more:1,rows:[["금요일",[two(),k([P_(),M_()],{g:"Lu F"}),k([P_(),M_()])]],["토요일 오전",[all(P_(),M_("하는 중")),same({g:"R"}),k([P_("+ 도착 시간"),OM(BEFORE)],{peer:1})]],["토요일 오후",[all(P_(),M_("하는 중",p(1))),k([P_("+ 도착 시간",p(2)),OM(BEFORE)],{peer:1,lane:1,g:"Ru"}),same()],[null,from("받기")]]]},
-  {mode:"git",tag:git,title:"받아 둔 것을 먼저 살펴봐요",body:"따로 둔 자리는 ‘origin에서 마지막으로 받아 온 상태’예요. 커밋이 이미 내 컴퓨터에 있으니, 합치기 전에 누가 무엇을 바꿨는지 볼 수 있어요.",
-   side:"무엇이 바뀌었나요",pins:["그 뒤에 새로 올라온 것은 다시 받아야 보여요","동료는 소풍 계획에 도착 시간만 적었어요"],
-   cols:[FILE,LOCAL,NET],more:1,rows:[["금요일",[two(),k([P_(),M_()],{g:"Lu F"}),k([P_(),M_()])]],["토요일 오후",[all(P_(),M_("하는 중")),k([P_("+ 도착 시간",p(2)),OM(BEFORE)],{peer:1,lane:1,g:"Ru",cap:"origin에서 마지막으로 받아 온 상태",pin:1}),k([P_("+ 도착 시간"),OM(BEFORE)],{peer:1})],[null,from("받기")]]]},
-  {mode:"git",tag:so,title:"합칠 때를 내가 정해요",body:"하던 회비 정리를 끝내고 준비 영역에 올려 커밋한 다음, 준비됐을 때 가져와 합치면 (Pull) 돼요. 무엇이 들어올지 이미 봤으니 놀랄 일이 없어요.",
-   side:"내 일을 먼저 끝내고",pins:["하던 일을 커밋으로 남겼어요","그다음에 둘을 합쳤어요"],
-   cols:[FILE,LOCAL,NET],more:1,rows:[["금요일",[two(),k([P_(),M_()],{g:"L F"}),k([P_(),M_()])]],["토요일 오후",[all(P_(),M_("하는 중")),k([P_("+ 도착 시간"),OM(BEFORE)],{peer:1,lane:1,g:"L R"}),k([P_("+ 도착 시간"),OM(BEFORE)],{peer:1})],[null,from("받기")]],["토요일 저녁",[all(P_(),M_("다 함")),k([OP(),M_("다 함",p(1))],{g:"L R"}),same()],[to("커밋")]],["바로 이어서",[all(P_("+ 도착 시간"),M_("다 함")),k([P_("+ 도착 시간"),M_("다 함",p(2))],{g:"Lu J"}),same()],[from("합치기")]]]}]}
+  {mode:"git",title:"합치기 전에 먼저 보고 싶어요",
+   steps:["나는 회비 정리를 한창 고치고 있어요.","그사이 동료가 소풍 계획을 고쳐 올렸대요.","가져와 합치기 (Pull)를 하면, 보기도 전에 내 폴더에 들어와요."],
+   sum:["합치기 전에 살펴볼 방법이 필요해요"],
+   views:[{p:[Mr([BASE],{repo:LR,now:D("토요일","","하는 중")}),Net({repo:RR,past:[BASE]})]},{p:[Mr([BASE],{repo:LR,now:D("토요일","","하는 중")}),Net({repo:RR,past:[BASE,T1]})]},{p:[Mr([BASE,T1],{repo:LR,now:{day:"토요일",l:[[PLAN,"+ 도착 시간",{bad:1}],fe("하는 중")]}}),Net({repo:RR,past:[BASE,T1]})],arr:[[0,"가져와 합치기",{left:1}]]}]},
+  {mode:"git",title:"받기만 하고 섞지 않아요",
+   steps:["동료의 커밋을 내 로컬 저장소에 받기만 해요.","내 커밋과 다른 자리에 둬서, 내 폴더는 그대로예요.","이 일을 Git에서는 [[가져오기 (Fetch)]]라고 해요."],
+   terms:["fetch"],sum:["내 파일도, 내 커밋도 바뀌지 않아요"],
+   views:[{p:[Mr([BASE],{repo:LR,now:D("토요일","","하는 중"),side:T1,cap:"받아 둔 커밋"}),Net({repo:RR,past:[BASE,T1]})],arr:[[0,"받기",{left:1}]]},{p:[Mr([BASE],{repo:LR,now:D("토요일","","하는 중"),side:T1,cap:"받아 둔 커밋",hot:["now"]}),Net({repo:RR,past:[BASE,T1]})]},{p:[Mr([BASE],{repo:LR,now:D("토요일","","하는 중"),side:T1,cap:"받아 둔 커밋",hot:["t1"]}),Net({repo:RR,past:[BASE,T1]})],arr:[[0,"가져오기",{left:1}]]}]},
+  {mode:"git",cont:1,title:"받아 둔 것을 먼저 살펴봐요",
+   steps:["받아 둔 자리는 ‘origin에서 마지막으로 받아 온 상태’예요.","커밋이 이미 내 컴퓨터에 있으니, 합치기 전에 볼 수 있어요.","열어 보니 동료는 소풍 계획에 도착 시간만 적었어요."],
+   sum:["그 뒤에 새로 올라온 것은 다시 받아야 보여요"],
+   views:[{p:[Mr([BASE],{repo:LR,now:D("토요일","","하는 중"),side:T1,cap:OC}),Net({repo:RR,past:[BASE,T1]})]},{p:[Mr([BASE],{repo:LR,now:D("토요일","","하는 중"),side:T1,cap:OC,hot:["t1"]}),Net({repo:RR,past:[BASE,T1]})]},{p:[Mr([BASE],{repo:LR,now:D("토요일","","하는 중"),side:T1,cap:OC,hot:["t1"]}),Net({repo:RR,past:[BASE,T1]})]}]},
+  {mode:"git",cont:1,title:"합칠 때를 내가 정해요",
+   steps:["하던 회비 정리를 끝내고, 준비 영역에 올려 커밋해요.","준비됐을 때 가져와 합쳐요 (Pull). 두 커밋이 하나로 이어져요.","무엇이 들어올지 이미 봤으니 놀랄 일이 없어요."],
+   sum:["받는 때와 합치는 때를 나눌 수 있어요"],
+   views:[{p:[Mr([BASE,F1],{repo:LR,now:D("토요일","","다 함"),side:T1,cap:OC,act:["↑","커밋"]}),Net({repo:RR,past:[BASE,T1]})]},{p:[Mr([BASE,[F1,T1],MG],{repo:LR,now:D("토요일","+ 도착 시간","다 함")}),Net({repo:RR,past:[BASE,T1]})]},{p:[Mr([BASE,[F1,T1],MG],{repo:LR,now:D("토요일","+ 도착 시간","다 함"),hot:["now","mg"]}),Net({repo:RR,past:[BASE,T1]})]}]}]}
 ]}];
 
 /* 첫 장: 전체 목차 → Git → 상황들 → 견주기 */
@@ -681,52 +715,17 @@ PASSES.forEach(P=>{
 /* 차례로 보여 주기: cur = 지금 차례, last = 이 화면의 마지막 차례(차례가 없는 화면은 0) */
 let cur=1, last=0;
 const lv=(s=1,ps,hot)=>!last?"":s>cur?" hid":cur===last||s===cur||ps===cur||hot===cur?"":" dim";
-const dpin=d=>last&&(d.ps??d.s??1)>cur?null:pin(d.pin);
 const pin=n=>n?h("span",{class:"no pin",text:n,"aria-label":`오른쪽 설명 ${n}번`}):null;
 const MODE={off:"Git이 없을 때",git:"Git이 있을 때"};
 const badge=m=>h("span",{class:"mode "+m},h("i",{"aria-hidden":"true",text:m==="git"?"✓":"✕"}),MODE[m]);
 const strike=t=>t.split("~").map((s,i)=>i%2?h("s",{text:s}):s);
-const chip=d=>d.st&&h("span",{class:"st"+(d.st==="수정됨"?"":" ok"),text:d.st});
-/* 한 칸 안에서 갈라졌다 모이는 선. L·R: 왼쪽·오른쪽 줄 전체, u·d: 위·아래 절반, F: 갈라짐, J: 모임 */
-const LINE={L:"M0 0V100",Lu:"M0 0V50",Ld:"M0 50V100",R:"M1 0V100",Ru:"M1 0V50",F:"M0 50C0 85 1 65 1 100",J:"M1 0C1 35 0 15 0 50"};
-const lanes=d=>s("svg",{class:"gr"+(d.mine?" mine":""),viewBox:"0 0 1 100",preserveAspectRatio:"none","aria-hidden":"true"},...d.g.split(" ").map(k=>s("path",{d:LINE[k],class:/^[RFJ]/.test(k)?"r":null})));
-function item(d,key){
-  if(d.k==="stack") return h("div",{class:"stack"},d.items.map((e,i)=>item(e,`${key}/${i}`)));
-  if(d.k==="file") return h("div",{class:`ev file${d.now?" now":""}${d.bad?" bad":""}${d.back?" back":""}${d.old?" old":""}${d.text[0]==="+"?" add":""}`,"data-key":key},h("span",{},strike(d.text),d.sub&&h("small",{class:"sub"+(d.sub[0]==="+"?"":" say"),text:d.sub})),chip(d),dpin(d));
-  if(d.k==="note") return h("div",{class:"ev memo"+(d.bad?" bad":"")+(d.box?" box":""),"data-key":key},(d.bad?"✕ ":"")+d.text,dpin(d));
-  if(d.k==="same"&&d.files) return h("div",{class:"ev same cards","data-key":key},h("div",{class:"stack"},d.files.map((e,i)=>item(e,`${key}/${i}`))));
-  if(d.k==="same") return h("div",{class:"ev same","data-key":key},d.text??"그대로",dpin(d));
-  if(d.files) return h("div",{class:`ev commit cards${d.lost?" lost":""}`,"data-key":key},d.cap&&h("small",{class:"cap"},d.cap,dpin(d)),h("div",{class:"stack"},d.files.map((e,i)=>item(e,`${key}/${i}`))));
-  return h("div",{class:`ev commit${d.peer?" peer":""}${d.lost?" lost":""}`,"data-key":key},h("b",{},d.text,chip(d),dpin(d)),d.sub&&h("small",{class:"sub"},d.sub,pin(d.subPin)),
-    d.detail&&h("dl",{class:"detail"},d.detail.map(([a,b,n,ds])=>h("div",{class:lv(ds).trim()==="hid"?"hid":null},h("dt",{text:a}),h("dd",{text:b}),pin(n)))));
-}
-function timeline(S,id=""){
-  const n=S.cols.length, g=h("div",{class:`tl n${n}`});
-  g.style.gridTemplateColumns=`var(--tw) ${S.cols.map(()=>"minmax(0,1fr)").join(" var(--aw) ")}`;
-  g.style.gridTemplateRows=`auto repeat(${S.rows.length},minmax(min-content,var(--rh)))`;
-  const put=(el,row,col,span)=>{ el.style.gridRow=row; el.style.gridColumn=span?`${col} / span ${span}`:col; g.append(el); };
-  if(S.folder){ const b=h("div",{class:"folder"}); b.style.gridRow="1 / -1"; b.style.gridColumn="2 / -1"; g.append(b); }
-  put(h("div",{class:"th",text:"시간"}),1,1);
-  S.cols.forEach(([place,sub,cs],i)=>put(h("div",{class:"ch "+PLACE[place]},h("h2",{class:i&&S.cols[i-1][0]===place?"rep":null,text:place}),h("span",{text:sub,class:lv(cs).trim()==="hid"?"hid":null})),1,2+i*2));
-  const end=S.rows.length-1, rs=S.rows.map(q=>Math.min(...q[1].filter(Boolean).map(d=>d.s||1)));
-  S.rows.forEach(([t,cells,arrows=[]],r)=>{
-    put(h("div",{class:`tt${r===end?" last":""}${rs[r]>cur&&last?" hid":""}`},h("span",{text:t})),r+2,1);
-    cells.forEach((d,i)=>{
-      const line=e=>e&&!(last&&e.s>cur)&&!e.g&&(e.k==="commit"||e.k==="same"), col=S.rows.map(q=>q[1][i]);
-      const has=(e,re)=>line(e)||!!(e&&e.g&&e.g.split(" ").some(k=>re.test(k)));
-      const up=line(d)&&(r?has(col[r-1],/^Ld?$/):!!S.more&&!d.all), down=line(d)&&(r<end?has(col[r+1],/^Lu?$/):d.k==="same");
-      put(h("div",{class:`cell${up?" up":""}${down?" down":""}${d&&d.k==="commit"?" dot":""}${d&&d.all?" all":""}${d&&d.peer?" peer":""}${d&&d.lost&&!d.g?" lost":""}${d&&d.g?" g":""}${d&&d.lane?" r1":""}${d?lv(d.s,d.ps,d.hot):""}`},d&&d.g&&lanes(d),d&&item(d,`${id}${S.cols[i].join()}:${t}`)),r+2,2+i*2);
-      const a=arrows[i]; if(a) put(h("div",{class:`ar${a.left?" left":""}${a.stop?" stop":""}${lv(a.s,a.ps)}`,"data-key":`${id}a${i}:${t}`},h("span",{text:a.text}),h("i",{"aria-hidden":"true",text:a.stop?"✕":a.left?"←":"→"})),r+2,3+i*2);
-    });
-  });
-  return g;
-}
 const jump=(sc,...kids)=>{ const b=h("button",{type:"button"},kids); b.onclick=()=>go(sc.start); return b; };
 const num=sc=>h("small",{text:`상황 ${sc.no}`});
 function drawOver(P){ return h("div",{class:"canvas"},h("ol",{class:"over"},P.scenes.map(sc=>h("li",{},jump(sc,num(sc),h("b",{text:sc.name}),h("span",{text:sc.without})))))); }
 /* 파일 탐색기 창. 예전 버전은 창 안의 목록이 아니라 뒤에 겹친 창으로 그린다 (실제 탐색기에는 지금 파일만 보인다) */
 const FOLDER='<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--p3)"/></svg>';
 const DOC='<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M2 1h8l4 4v14H2z" fill="var(--surface)" stroke="var(--ink-muted)" stroke-width="1.4"/><path d="M4.5 9h7M4.5 12h7M4.5 15h5" stroke="var(--ink-muted)" stroke-width="1.2"/></svg>';
+const tile=(c,n)=>h("i",{class:"tile "+c,text:n});
 const ico=svg=>{ const i=h("i",{class:"ico"}); i.innerHTML=svg; return i; };
 function win(cls,title,files){
   return h("section",{class:"win "+cls},h("div",{class:"win-t"},ico(FOLDER),h("b",{text:title}),h("span",{class:"win-b","aria-hidden":"true",text:"– □ ✕"})),
@@ -745,30 +744,44 @@ function drawRepo(){
 }
 /* 겹친 창: 차례(view)마다의 모습을 그리고, 앞 차례에서 바뀐 것과 hot만 또렷하게 남긴다 */
 function drawViews(S){
-  const n=Math.min(cur,S.views.length)-1, v=S.views[n], w=n>0&&cur<=S.views.length?S.views[n-1]:null, flat=a=>(a||[]).flat();
+  const n=Math.min(cur,S.views.length)-1, v=S.views[n], w=n>0&&cur<=S.views.length?S.views[n-1]:null, kid=x=>typeof x==="string"?x:x.id, flat=q=>[...(q.past||[]).flat(),...(q.side?[q.side]:[])].map(kid);
   const all=cur===1||cur===last, was=id=>w&&w.p.find(q=>q.id===id), hotAny=v.p.some(q=>q.hot);
-  const changed=(q,k)=>{ const o=was(q.id); if(!w) return !hotAny; if(!o||!!o.gone!==!!q.gone) return true; return k==="now"?JSON.stringify([o.now,o.t])!==JSON.stringify([q.now,q.t]):k==="repo"?o.repo!==q.repo:!flat(o.past).includes(k); };
+  const changed=(q,k)=>{ const o=was(q.id); if(!w) return !hotAny; if(!o||!!o.gone!==!!q.gone) return true; return k==="now"?JSON.stringify([o.now,o.t])!==JSON.stringify([q.now,q.t]):["repo","stage","addr","svc"].includes(k)?JSON.stringify([o[k],k==="stage"&&o.sn])!==JSON.stringify([q[k],k==="stage"&&q.sn]):!flat(o).includes(k); };
+  const bs=S.sc.beats; let a0=S.i, a1=S.i; while(bs[a0].cont) a0--; while(bs[a1+1]&&bs[a1+1].cont) a1++;
+  const run=bs.slice(a0,a1+1).flatMap(b=>b.views||[]);
   const dim=(q,k)=>all||changed(q,k)||(q.hot||[]).includes(k)?"":" dim";
-  const files=l=>l.map(([a,c])=>h("div",{class:"win-f"},h("span",{},ico(DOC),h("span",{},a,c&&h("small",{class:"sub"+(c[0]==="+"?"":" say")},strike(c))))));
-  const strip=(q,k,short)=>{ const [d,m,c,who]=K[k], old=k==="old"; return h("section",{class:`win cw${who?" peer":""}${old?" old":""}${dim(q,k)}`,"data-key":`${q.id}:c:${k}`,"data-from":q.net?null:q.id+":now"},
+  const chip=o=>o&&o.st&&h("span",{class:"st"+(o.st==="수정됨"?"":" ok"),text:o.st});
+  const files=l=>l.map(([a,c,o])=>h("div",{class:"win-f"+(o&&o.bad?" bad":"")},h("span",{},ico(DOC),h("span",{},a,c&&h("small",{class:"sub"+(c[0]==="+"?"":" say")},strike(c)),chip(o)))));
+  const one=([a,c,o])=>h("span",{class:"fx"+(o&&o.old?" old":"")+(o&&o.bad?" bad":"")},ico(DOC),h("b",{text:a}),c&&h("span",{class:"what"+(c[0]==="+"?" add":""),text:c}),chip(o));
+  const strip=(q,x,short)=>{ const k=kid(x), base={"data-key":`${q.id}:c:${k}`,"data-from":q.net?null:q.stage?q.id+":stage":q.id+":now"};
+    if(typeof x!=="string") return h("section",{class:`win cw both${x.peer?" peer":""}${x.lost?" lost":""}${dim(q,k)}`,...base},h("div",{class:"cw-b"},h("i",{class:"cdot","aria-hidden":"true"}),h("div",{},h("div",{class:"fxs"},x.files.map(one)),h("small",{class:"why",text:short?x.why.split(" · ")[0]:x.why}))));
+    const [d,m,c,who]=K[k], old=k==="old";
+    if(q.lab) return h("section",{class:"win cw lab"+dim(q,k),...base},h("dl",{},[["파일",h("span",{},h("b",{text:PLAN}),h("span",{class:"what",text:c}))],["왜 고쳤는지",h("b",{text:m})],["언제, 누가",`${d}, ${who||"나"}`]].map(([a,x])=>h("div",{},h("dt",{text:a}),h("dd",{},x)))));
+    return h("section",{class:`win cw${who?" peer":""}${old?" old":""}${dim(q,k)}`,...base},
     h("div",{class:"cw-b"},h("i",{class:"cdot","aria-hidden":"true"}),!old&&ico(DOC),old?h("small",{class:"why",text:m}):h("div",{},h("b",{text:PLAN}),h("span",{class:"what"+(c[0]==="+"?" add":""),text:c}),h("small",{class:"why",text:short?m:`${m} · ${d}, ${who||"나"}`})))); };
+  const acts=a=>h("span",{class:"act"},h("i",{"aria-hidden":"true",text:a[0]})," "+a[1]);
   const place=q=>{
-    const past=q.past||[], most=Math.max(...S.views.map(x=>((x.p.find(y=>y.id===q.id)||{}).past||[]).length)), tot=past.length+(q.now?1:0);
+    const past=q.past||[], most=Math.max(...run.map(x=>((x.p.find(y=>y.id===q.id)||{}).past||[]).length)), tot=past.length+(q.now?1:0);
     const off=i=>({marginLeft:`calc(var(--st)*${tot-1-i})`,marginRight:`calc(var(--st)*${i})`});
-    const el=h("section",{class:"pl"+(q.gone?" gone":"")});
+    const el=h("section",{class:"pl"+(q.gone?" gone":"")+(q.ghost?" ghost":"")+(S.sc.P.no>1?" p-two":"")}), has=k=>run.some(x=>{ const y=x.p.find(y=>y.id===q.id); return y&&y[k]; });
     if(v.p.length>1) el.append(h("h2",{class:q.net||q.id==="sh"?"all":q.id==="peer"?"peer":"me",text:q.own}));
     if(q.repo){
       const g=h("div",{class:"rg"+(q.now?"":" solo")},h("h3",{class:dim(q,"repo").trim()||null},ico(BOX),q.repo));
-      for(let i=past.length;i<Math.max(most,1);i++) g.append(h("div",{class:"gap-s"}));
-      if(!past.length) g.lastChild.className+=" none",g.lastChild.textContent="아직 비어 있어요";
+      if(has("addr")) g.append(h("div",{class:"addr"+(q.addr?dim(q,"addr"):" ph"),text:q.addr||"주소"}));
+      for(let i=past.length+(q.lab?1:0);i<Math.max(most,1);i++) g.append(h("div",{class:"gap-s"}));
+      if(!past.length) g.lastChild.className+=" none",g.lastChild.textContent=q.none||"아직 비어 있어요";
       past.forEach((k,i)=>{ const e=Array.isArray(k)?h("div",{class:"two"},k.map(x=>strip(q,x,1))):strip(q,k); Object.assign(e.style,off(i)); g.append(e); });
+      if(has("side")) g.append(q.side?h("div",{class:"side"},h("small",{text:q.cap}),strip(q,q.side)):h("div",{class:"side ph"},h("small",{text:"자리"}),h("div",{class:"gap-s"})));
       el.append(g);
     }
+    if(q.svc) el.append(h("div",{class:"svc"},["GitHub","GitLab"].map(n=>h("div",{class:"svc-i"+(q.svc.includes(n)?dim(q,"svc")&&q.svc[q.svc.length-1]!==n?" dim":"":" ph")},tile("s",n[3]),h("b",{text:n}),h("small",{text:n==="GitHub"?"개인, 공개로 함께 만들기":"보안이 중요한 회사 업무"})))));
+    if(has("stage")) el.append(h("div",{class:"sg"+(q.stage?dim(q,"stage"):" ph"),"data-key":q.id+":stage"},h("h3",{text:q.sn||"커밋 준비 영역"}),h("div",{class:"fxs"},q.stage&&q.stage.length?q.stage.map(one):h("span",{class:"none",text:"아직 비어 있어요"})),q.act&&q.act[2]&&acts(q.act)));
     if(q.now){
       const o=q.now, f=h("section",{class:`win nw${o.bad?" bad":""}${o.back?" back":""}${dim(q,"now")}`,"data-key":q.id+":now"},
         h("div",{class:"win-t"},ico(FOLDER),h("b",{text:q.t}),h("small",{class:"day",text:o.day})),o.l.length?files(o.l):h("div",{class:"win-f none",text:"아직 비어 있어요"}));
-      Object.assign(f.style,off(tot-1)); const wrap=h("div",{class:"nwrap"},f,q.act&&h("span",{class:"act"},h("i",{"aria-hidden":"true",text:q.act[0]})," "+q.act[1])); el.append(wrap);
+      Object.assign(f.style,off(tot-1)); const wrap=h("div",{class:"nwrap"},f,q.act&&!q.act[2]&&acts(q.act)); el.append(wrap);
     }
+    if(has("memo")) el.append(h("div",{class:"memo"+(q.memo?"":" ph")},h("small",{text:"왜 고쳤는지"}),h("b",{text:q.memo||"한 줄"})));
     if(q.gone) el.append(h("div",{class:"gone-l",text:"✕ 폴더를 쓸 수 없어요"}));
     return el;
   };
@@ -783,7 +796,6 @@ function drawGit(part){
       win("w0"+lv(1,0,3),"소풍 폴더",[[PLAN,"수요일"],[FEE,"수요일"]]),back,h("span",{class:"win-l"+lv(3),text:"그때로 되돌아가기"})));
   }
   const bar=(title,icon)=>h("div",{class:"win-t"},icon,h("b",{text:title}),h("span",{class:"win-b","aria-hidden":"true",text:"– □ ✕"}));
-  const tile=(c,n)=>h("i",{class:"tile "+c,text:n});
   if(part===1) return h("div",{class:"canvas"},h("div",{class:"duo"},
     h("section",{class:"win box setup"+lv(1)},bar("Git 설치",tile("g","G")),h("div",{class:"setup-b"},
       h("p",{text:cur<2?"Git을 설치하는 중이에요":"설치가 끝났어요"}),h("div",{class:"prog"+(cur<2?" run":"")},h("span")),
@@ -809,10 +821,12 @@ function drawEnd(P){
 function drawDiagram(box,S){
   if(S.toc){ box.replaceChildren(drawToc()); return; }
   if(S.end){ box.replaceChildren(drawEnd(S.end)); return; }
-  box.replaceChildren(S.draw==="repo"?drawRepo():S.views?drawViews(S):S.git?drawGit(S.git):S.over?drawOver(S.over):h("div",{class:"canvas"},timeline(S)),
+  box.replaceChildren(S.draw==="repo"?drawRepo():S.views?drawViews(S):S.git?drawGit(S.git):drawOver(S.over),
     S.sum?h("aside",{class:"aside sum"+(cur<last?" hid":""),"aria-label":"정리"},h("h3",{text:"정리"}),
+      S.flow&&h("ol",{class:"flow","aria-label":"연결하는 순서"},["① 만들기","② 연결하기","③ 올리고 받기"].map((x,i)=>h("li",{class:S.flow===4||S.flow===i+1?"on":null,text:x}))),
       S.terms&&h("dl",{class:"terms"},S.terms.map(k=>h("div",{},h("dt",{},T[k][0],T[k][1]&&h("small",{text:`(${T[k][1]})`})),h("dd",{text:T[k][2]})))),
-      h("ol",{class:"plain"},S.sum.map(t=>h("li",{},h("span",{class:"no"}),h("span",{text:t}))))):
+      h("ol",{class:"plain"},S.sum.map(t=>h("li",{},h("span",{class:"no"}),h("span",{text:t})))),
+      S.link&&h("a",{class:"more-link",href:S.link[0],target:"_blank",rel:"noopener",text:S.link[1]+" (새 창)"})):
     h("aside",{class:"aside","aria-label":"보조 설명"},
       S.terms&&h("dl",{class:"terms"},S.terms.map(k=>h("div",{},h("dt",{},T[k][0],T[k][1]&&h("small",{text:`(${T[k][1]})`})),h("dd",{text:T[k][2]})))),
       S.flow&&h("ol",{class:"flow","aria-label":"연결하는 순서"},["① 만들기","② 연결하기","③ 올리고 받기"].map((x,i)=>h("li",{class:S.flow===4||S.flow===i+1?"on":null,text:x}))),
@@ -838,15 +852,15 @@ const content=h("div",{class:"diagram"}), stage=h("main",{class:"stage"},content
 const modeAt=h("div",{class:"mode-at"}), pips=h("span",{class:"pips","aria-hidden":"true"}), para=h("p"), live=h("div",{class:"sr","aria-live":"polite"}), say=h("div",{class:"say"},pips,modeAt,para);
 const voice=h("span",{class:"voice","aria-hidden":"true"}); voice.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>';
 const dots=h("div",{class:"dots"}), where=h("span",{class:"where"}), prev=h("button",{type:"button",class:"btn",text:"이전"}), next=h("button",{type:"button",class:"btn primary",text:"다음"});
+const home=h("button",{type:"button",class:"btn home",text:"목차"}); home.onclick=()=>go(0);
 const grip=h("button",{type:"button",class:"grip","aria-label":"나레이션 옮기기 (화살표 키, Home 키로 처음 자리)"});
-const bubble=h("div",{class:"bubble"},grip,say,live,h("nav",{class:"nav","aria-label":"장면 이동"},dots,where,prev,next));
+const bubble=h("div",{class:"bubble"},grip,say,live,h("nav",{class:"nav","aria-label":"장면 이동"},dots,where,home,prev,next));
 const narr=h("aside",{class:"narr","aria-label":"나레이션"},voice,bubble);
-const home=h("button",{type:"button",class:"home",text:"목차"}); home.onclick=()=>go(0);
 document.body.append(tip);
 document.addEventListener("pointerdown",e=>{ if(tipFor&&!tip.contains(e.target)&&!tipFor.contains(e.target)) closeTip(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeTip(); });
 ["scroll","resize"].forEach(n=>addEventListener(n,closeTip));
-app.append(h("header",{class:"top"},title,h("div",{class:"top-r"},home,h("span",{class:"tagline",text:"파일럿 · 초안"}))),stage,narr);
+app.append(h("header",{class:"top"},title),stage,narr);
 
 let step=0, typing=null; const seen=new Set();
 function type(nodes, animate){
@@ -898,20 +912,21 @@ function render(animate){
   title.replaceChildren(h("span",{class:"unit"},S.sc&&h("b",{text:`상황 ${S.sc.no}`}),S.name),h("span",{class:"page-t"},rich(S.title)));
   const m=S.mode&&!S.sc.P.noMode; modeAt.hidden=!m; modeAt.className="mode-at "+(m?S.mode:""); modeAt.replaceChildren(...(m?[h("i",{"aria-hidden":"true",text:S.mode==="git"?"✓":"✕"}),MODE[S.mode]]:[]));
   pips.replaceChildren(...Array.from({length:last},(_,i)=>h("i",{class:i<cur?"on":null})));
-  const key=step+"."+cur, slow=animate&&!reduced&&last&&cur<=S.steps.length&&!written.has(key), fresh=shown!==step; shown=step;
+  const key=step+"."+cur, slow=animate&&!reduced&&last&&cur<=S.steps.length&&!written.has(key), fresh=shown!==step, keep=fresh&&S.cont&&shown===step-1; shown=step;
   if(last){ if(typing) typing(); para.style.minHeight=""; para.replaceChildren(...S.steps.flatMap((x,i)=>[h("span",{class:"sen "+(i+1>cur?"hid":i+1===cur?"new":cur===last&&!S.sum?"":"dim")},rich(x))," "])); }
   else type(rich(S.body),animate);
   live.textContent=(last&&cur>1?"":S.title+". "+(m?MODE[S.mode]+". ":""))+rich(last?S.steps[cur-1]??[...(S.terms||[]).map(k=>`${T[k][0]}: ${T[k][2]}.`),...S.sum].join(" "):S.body).map(n=>n.textContent??n).join("");
   dots.replaceChildren(...(!S.sc?[]:S.sc.beats.map((_,i)=>{ const b=h("button",{type:"button","aria-label":`이 장면의 ${i+1}번째`,"aria-current":i===S.i?"step":null,text:i+1}); b.onclick=()=>go(S.sc.start+i,1); return b; })));
   where.textContent=`${step+1} / ${slides.length}`;
-  home.hidden=step===0; prev.disabled=step===0; next.disabled=step===slides.length-1&&cur>=last;
+  home.style.visibility=step===0?"hidden":""; prev.disabled=step===0; next.disabled=step===slides.length-1&&cur>=last;
   if(!slow){ written.add(key); paint(animate); }
   else {
-    if(fresh){ paint(false); content.classList.add("wait"); }
+    if(keep){ const old=content.querySelector(".aside"); if(old) old.classList.add("hid"); }
+    else if(fresh){ paint(false); content.classList.add("wait"); }
     const kick=()=>[S.sc&&h("b",{text:`상황 ${S.sc.no}`}),S.name].filter(Boolean), parts=[];
     if(fresh){ if(scene!==(S.sc||S.name)) parts.push([title.children[0],kick,45]); parts.push([title.children[1],()=>rich(S.title),45]); modeAt.style.visibility="hidden"; }
     parts.push([para.querySelector(".sen.new"),()=>rich(S.steps[cur-1]),24]);
-    write(parts,()=>{ modeAt.style.visibility=""; written.add(key); if(fresh){ content.classList.remove("wait"); content.classList.add("arrive"); } else paint(true); });
+    write(parts,()=>{ modeAt.style.visibility=""; written.add(key); if(fresh&&!keep){ content.classList.remove("wait"); content.classList.add("arrive"); } else paint(true); });
   }
   if(!slow) modeAt.style.visibility="";
   scene=S.sc||S.name;
